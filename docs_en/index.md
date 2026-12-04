@@ -14,19 +14,19 @@ Maybe you press Tab to accept an autocompletion in your editor. Maybe you paste 
 
 But you have almost certainly felt the other side of it as well. The AI hands you a confident-looking piece of code. It compiles, the logic looks right, and yet at runtime it just does not work. You ask it to fix the bug, and it patches one place while quietly introducing another. You press it on why it wrote the code that way, and it gives you an answer that sounds reasonable but does not survive a second look. And you start to wonder: does it actually *understand* my code, or is it doing some elaborate form of pattern matching?
 
-That doubt is the right doubt. The model does not "understand" code—at least not in the way you understand code. It is a probabilistic prediction machine that, given a sequence of tokens in its context, predicts the next most likely token. That is not a put-down; it is a load-bearing fact. Internalizing that fact is where the effective use of AI coding tools begins.
+That skepticism is well-founded. The model does not "understand" code—at least not in the way you understand code. It is a probabilistic prediction machine that, given a sequence of tokens in its context, predicts the next most likely token. That is not a put-down; it is a load-bearing fact. Internalizing that fact is where the effective use of AI coding tools begins.
 
 **What this book is trying to do is help you build a complete mental model of AI coding systems—from the underlying mechanics up to engineering practice.**
 
 There is no shortage of AI coding tutorials. Most of them teach you *how to use it*—how to write prompts, how to configure tools, how to get better code out of the model. That is useful, but it shares one weakness: when the tool updates, when a new product form appears, when you hit a scenario the tutorial did not cover, you are right back in *trial-and-error* mode—not knowing why one approach works and another does not.
 
-This book takes a different route. It does not teach the tricks of any single tool; it walks you through the operating logic of an AI coding system from the ground up. None of the concepts here is a product feature that fell from the sky. The context window is not a *configuration parameter*; it is the physical constraint of the attention mechanism. The agent is not a *product form*; it is the inevitable architecture once tool calling exists. RAG is not a *technical solution*; it is an engineering trade-off forced by the limit of the context window. Once you understand these *whys*, you can ask the right questions in front of any new tool, concept, or paradigm: *What problem does it solve? What is the cost? Where is its boundary?*
+This book takes a different route. It does not teach the tricks of any single tool; it walks you through the operating logic of an AI coding system from the ground up. None of the concepts here is a product feature that appeared out of thin air. The context window is not a *configuration parameter*; it is the physical constraint of the attention mechanism. The agent is not a *product form*; it is the inevitable architecture once tool calling exists. RAG is not a *technical solution*; it is an engineering trade-off forced by the limit of the context window. Once you understand these *whys*, you can ask the right questions when faced with any new tool, concept, or paradigm: *What problem does it solve? What is the cost? Where is its boundary?*
 
 ## Who This Book Is For
 
-You need some real coding experience—you do not have to be a senior engineer, but you should have shipped real project code and understand what an API is, what version control is, what a code review is. You are using or about to use AI coding tools—Cursor, GitHub Copilot, Windsurf, or any large-model–based programming assistant. You want to move from *being able to use it* to *using it well*—not just having AI generate code for you, but understanding its limits and applying it the right way in the right scenarios.
+You need some real coding experience—you do not have to be a senior engineer, but you should have shipped real project code and understand what an API is, what version control is, what a code review is. You are using or about to use AI coding tools—Cursor, GitHub Copilot, Windsurf, or any LLM-based programming assistant. You want to move from *being able to use it* to *using it well*—not just having AI generate code for you, but understanding its limits and applying it the right way in the right scenarios.
 
-If you have no programming background at all, this book is probably not the right starting point. If you are an ML researcher looking for the mathematical detail of the Transformer, this is also not the book for you—we focus on the engineering-application layer of the principles, not on paper-level theoretical derivation.
+If you have no programming background at all, this book is probably not the right starting point. If you are an ML researcher looking for the mathematical detail of the Transformer, this is also not the book for you—we focus on the engineering principles in practice, not academic derivations.
 
 ## Structure of the Book
 
@@ -77,7 +77,7 @@ If you do not have time, scan the part headings above to find the question you a
 
 Specific product features, model capabilities, and prices in this book are as of 2026; wherever a passage depends on them, the date is marked, and each chapter ends with its references.
 
-One thing worth saying up front: this book is not going to age out quickly. The product form of AI coding tools will keep shifting—today's Cursor may be replaced by something else tomorrow. But the underlying principles will not shift on the same clock—the mechanics of tokenization, the physical constraints of attention, the execution logic of an agent, how to judge and govern non-deterministic output—those are dictated by the architecture of large models themselves and are not invalidated by any single product update. What this book is trying to teach you is how to fish, not to hand you a fish.
+One thing worth saying up front: this book is not going to age out quickly. The product form of AI coding tools will keep shifting—today's Cursor may be replaced by something else tomorrow. But the underlying principles will not shift on the same clock—the mechanics of tokenization, the physical constraints of attention, the execution logic of an agent, how to judge and govern non-deterministic output—those are dictated by the architecture of large models themselves and are not invalidated by any single product update. This book aims to give you the underlying principles, not just hand you a set of recipes.
 
 ## Appendices
 
@@ -95,10 +95,6 @@ The appendices come in two groups. The **essay appendices** are extended reflect
 - [Appendix A — Quick Reference](appendix-quick-reference.md)
 - [Appendix B — A 30-Day Practice Path](appendix-30-day-path.md)
 
-## Reference
-
-- [Terminology Notes (English-edition translation guide)](TERMINOLOGY.md)
-
 ---
 
 ## About the Author
@@ -109,4 +105,4 @@ The appendices come in two groups. The **essay appendices** are extended reflect
 - **GitHub**: [github.com/caozhiyi](https://github.com/caozhiyi)
 - **Email**: [caozhiyi5@gmail.com](mailto:caozhiyi5@gmail.com)
 
-> If this book helped you make sense of how AI coding systems actually work, consider giving the [GitHub repository](https://github.com/caozhiyi/ai-programming-book) a Star—it means a lot to the author.
+> If this book helped you make sense of how AI coding systems actually work, consider giving the [GitHub repository](https://github.com/caozhiyi/ai-programming-book) a star—it means a lot to the author.

@@ -83,21 +83,22 @@ Before giving an Agent more autonomy, establish the non-negotiable safety floor:
 - [ ] Add a concise repo map / module index to your project rules so the Agent reaches the right files in fewer hops.
 - [ ] Audit existing memory/rule entries: prune anything causally obsolete due to recent refactors.
 
-### Day 17–19: Harden Your Layered CI Gate
+### Day 17–19: Harden Your Runtime Judgment Pipeline
 
-Build or tighten a 4-stage deterministic gate for AI-assisted PRs:
+Build or tighten your layered deterministic gates following Chapter 13's ladder:
 
-- [ ] **L1 (Static):** strict type-checking, linter, SAST—zero warnings allowed to be silenced with inline disable comments.
-- [ ] **L2 (Behavioral):** full unit/integration test suite plus **branch coverage** on changed files.
-- [ ] **L3 (Anti-lying-test check):** run **mutation testing** (or manual fault injection) on one Agent-written test suite to verify the tests actually fail when logic breaks.
-- [ ] **L4 (Maintainability):** enforce complexity/function-length checks so AI speed doesn't silently compound comprehension debt.
+- [ ] **L1 (Static):** strict type-checking, linter, formatting, and SAST in local pre-checks and CI—block hallucinated calls and trivial defects, with zero warnings silenced via inline disable comments.
+- [ ] **L2 (Automated Tests):** require every AI-generated PR to pass the full relevant unit, integration, and regression suite—no skipping.
+- [ ] **L3 (Behavior Diff):** add contract tests, performance baselines, or behavior snapshot diffs on core interfaces to catch unintended side effects ("fix A, quietly break B").
+- [ ] **L4 (Canary Rollout & Fast Rollback):** ensure production releases have staged rollout and fast rollback configured, with wider observation windows for AI-heavy changes; keep **L5 (LLM-as-Judge)** scoped to style, readability, and second opinions rather than replacing deterministic gates.
 
-### Day 20–21: Audit for Goodhart's Law
+### Day 20–21: Catch Lying Tests & Prevent Goodhart's Law
 
-Review 3–5 recent AI-generated PRs with a skeptical lens:
+Review 3–5 recent AI-generated PRs or core modules with a skeptical lens:
 
-- [ ] Did the Agent loosen a test assertion, mock away the real logic, or add `// eslint-disable` just to make CI green?
-- [ ] Tighten your spec and CI rules to block the specific shortcut patterns you found.
+- [ ] Check for "lying tests": did the Agent over-mock real logic, test only the happy path, lock in an existing bug's behavior, or add `// eslint-disable` just to make CI green?
+- [ ] Run **mutation testing** (automated or manual fault injection) on one core module to verify the test suite actually fails when logic degrades rather than merely inflating coverage numbers.
+- [ ] Add a **maintainability gate** (cyclomatic complexity, code duplication, or oversized diff alerts) and tighten your specs and CI rules to block the shortcut patterns you found.
 
 ---
 
@@ -128,7 +129,10 @@ Review 3–5 recent AI-generated PRs with a skeptical lens:
 
 | Cadence | Action |
 |---|---|
-| **Per PR** | Spec updated alongside code; L1–L4 deterministic gates run automatically |
-| **Weekly** | Inspect newly discovered Agent shortcuts / failure modes and encode them into gates or specs |
-| **Bi-weekly** | 15-minute metabolism review: retire or update causally obsolete Skills and rules |
-| **On model/tool upgrade** | Run security & judgment regression suite before rolling out team-wide |
+| **Per PR** | Spec updated alongside code; L1–L3 runtime gates run automatically, with explicit human confirmation for irreversible actions (and L4 canary rollout on release) |
+| **Weekly** | Spot-check the validity of AI-added tests and log newly discovered shortcuts or failure modes |
+| **Bi-weekly** | 15-minute spec and Skill metabolism review: update what works and cleanly retire causally obsolete assets |
+| **Monthly** | Review paired metric trends and audit security credentials and sandbox boundaries to catch silent drift |
+| **On model/tool upgrade** | Run security and judgment regression suites on real tasks before rolling out team-wide |
+
+**Remember:** The reliability of an AI coding system is never configured once and forgotten. Like a production service, it stays reliable through continuous observation, deterministic quality gates, and regular cleanup and maintenance.

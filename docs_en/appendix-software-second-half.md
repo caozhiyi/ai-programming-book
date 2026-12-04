@@ -6,13 +6,13 @@ canonical: https://caozhiyi.cc/en/articles/software-second-half/
 
 # Software Ate Only Half the World: From Rule-Based to Token-Based
 
-The market has felt creatively stuck for a while now. No new category-defining product, no fresh wave of breakout software. The needs that are easy to write down already have something running against them. The ones still left—every team knows they exist, but nobody can put them into a clean PRD. They have real business value, yet the moment you sit down to write rules for them, the whole problem turns gray. Every case feels like *this one we have to look at by hand*.
+Have you noticed that the apps on our phones have not meaningfully changed in a long time?
 
-The easy explanation is that software has entered a stagnation phase, or that the era of mode innovation is over. I do not think that is what is going on. I think software, as a business, has been running on a single track for decades—the track of rule-codification—and that track has hit its ceiling.
+Big tech companies are still furiously polishing interfaces, running relentless growth campaigns, and shaving milliseconds off splash-screen load times, yet we have not seen a genuinely exciting, category-defining product in years. People usually chalk this up to a saturated market—the "stock era"—or assume the dividends of business-model innovation have been exhausted. I do not think this is a temporary cyclical slump. I think software, as a business, has hit the physical ceiling of its original track.
 
-Then LLMs showed up, and the picture started to change.
+Only with the arrival of LLMs have we caught sight of a completely different track at the edge of that ceiling.
 
-But the change is not what most people seem to think it is. It is not *AI makes software smarter*, and it is not *AI replaces a slice of programmers*. Something more fundamental is happening at the layer underneath: the rule-codified track that software has been riding all this time is being widened, and a second track is opening up next to it. What this appendix is about is that second track.
+But this shift is unfolding differently from how most people intuitively expect. It is not simply making the application layer smarter, nor is it directly replacing a slice of programmers with AI. Something more fundamental is happening underneath: it is widening the rule-based track that software has always run on, and branching off a new path beside it.
 
 ## 1. Software has only ever eaten half the world
 
@@ -29,11 +29,11 @@ Take a step back and look at what the last few decades of software actually cons
 - Information retrieval went into search engines, because the human notion of relevance was reduced to a computable set of signals.
 - Getting from place to place went into ride-hailing apps, because the core structure of *A to B* is extremely stable.
 
-Every single one of those wins passed through the same gate first: **the activity had to become rule-codifiable**. Things that decomposed into steps, that defined into states, that wrote into conditions—those got eaten. Things that did not decompose cleanly stayed outside.
+Every single one of those wins passed through the same gate first: **the problem had to be fully expressible as rules**. Things that could be decomposed into steps, defined as states, and written as conditions got eaten. Things that could not stayed outside.
 
-This is not a stylistic preference. It is the foundational color of software as an engineering artifact. Debuggability, testability, auditability, the ability to be trusted with real responsibility—every one of those properties only exists because behavior is described by rules. The reason a piece of code can be trusted is that it does not think one thing today and another thing tomorrow. It runs the logic that was written. Rule-codification is the precondition for software becoming infrastructure, not some arbitrary aesthetic choice.
+This is not a stylistic preference. It is the defining nature of software as an engineering artifact. Debuggability, testability, auditability, the ability to be trusted with real responsibility—every one of those properties only exists because behavior is described by rules. The reason a piece of code can be trusted is that it does not think one thing today and another thing tomorrow. It runs the logic that was written. Rule-codification is the precondition for software becoming infrastructure, not some arbitrary aesthetic choice.
 
-So the *software eating the world* thesis came with an unstated qualifier from the beginning: it was eating the part of the world **that could be made to behave by rules**. Domains that rule-codified cleanly, software ate deeply. Domains that did not rule-codify cleanly, software stood outside and watched.
+So the *software eating the world* thesis came with an unstated qualifier from the beginning: it was eating the part of the world **that could be made to behave by rules**. Domains that could be codified into rules cleanly, software ate deeply. Domains that could not, software stood outside and watched.
 
 ## 2. Rule-codification can only cover half of human demand
 
@@ -41,13 +41,13 @@ Once you accept that, the next question shows up immediately: what is the other 
 
 It is not far from us. It is in our own daily work.
 
-A product manager finishes a proposal. What they actually want is not better Word formatting. What they want is for someone to look at it and tell them whether the logic holds, whether there is a gap they did not see themselves. A lawyer gets handed a contract. What they actually want is not nicer PDF annotations. What they want is for someone to tell them which clauses hide the real risk. A product owner sees a launch underperform. What they actually want is not a BI query. What they want is someone telling them why the users are not buying. An engineer finishes a piece of code. What they actually want is not just *tests pass*. What they want is for someone to tell them whether this control flow actually holds up under their company's specific business reality.
+A product manager finishes a proposal. What they actually want is not better Word formatting. What they want is for someone to look at it and tell them whether the logic holds, whether there is a gap they did not see themselves. A lawyer gets handed a contract. What they actually want is not archiving it as a PDF. What they want is for someone to tell them which clauses hide the real risk. A product owner sees a launch underperform. What they actually want is not a BI query. What they want is someone telling them why the users are not buying. An engineer finishes a piece of code. What they actually want is not just *tests pass*. What they want is for someone to tell them whether this control flow actually holds up under their company's specific business reality.
 
 **None of those needs has ever really been solved by software.**
 
 Not because nobody wanted to. Each of them sits on top of a giant market—consulting, law firms, product research. They are all served, just not by software. They are served by humans. And it is not for lack of trying, either. Over the last decade-plus we have had wave after wave of expert systems, rule engines, decision trees, knowledge graphs—each one trying to push *the moment of judgment* into a system. Each wave produced demos in some vertical, but none of them generalized. The reason was always the same: **they could not be rule-codified**. Behind every concrete situation there is a moment of *let me think about this*, and *thinking* is not something you can write into an `if/else`.
 
-That is the real answer to a lot of the questions hanging over the industry. Why are software companies competing so hard on operations, growth, and user experience these days? Not because PMs got lazy. Because the pool of rule-codifiable demand is running dry. Whatever could be digitized has mostly been digitized; everything left is *somebody has to think about this*. Rule-codification cannot chew it, so the only move left is to grind harder on the half already eaten—optimize the UI, shorten the funnel, lift retention. That has value, but it is no longer expansion into new territory. It is intensifying farming on land that has already been cleared.
+That is the real answer to a lot of the questions hanging over the industry. Why are software companies competing so hard on operations, growth, and user experience these days? Not because PMs got lazy. Because the pool of rule-codifiable demand is running dry. Whatever could be digitized has mostly been digitized; everything left is *somebody has to think about this*. Rule-codification cannot digest it, so the only move left is to grind harder on the half already eaten—optimize the UI, shorten the funnel, lift retention. That has value, but it is no longer expansion into new territory. It is intensifying farming on land that has already been cleared.
 
 Why do SaaS companies hit a hard wall above some scale? Because the demand they can actually serve is bounded. Every customer runs through the same rules, and whatever those rules cannot cover gets pushed back to the customer to handle, or to a services team flown in on-site. Every additional non-standard customer adds a piece of specificity the product cannot absorb. That specificity is, at root, the part rule-codification cannot cover.
 
@@ -79,7 +79,7 @@ A lot of products used to leave *the judgment step* blank for the user to fill i
 
 Users used to translate themselves into the software's shape before talking to it. Want to search? Figure out the keywords first. Want to query data? Decompose the question into menu options first. Want the system to perform an action? Express it in the form the system understands. That translation step was always carried by the user, because the software had no way to handle a request that had not been pre-translated. Tokens can now do that translation. The user states the need in natural language, and the system runs a moment of thinking in the middle to convert it into something it can act on. On the surface this looks like a UI improvement, but what it actually opens up is the entire band of demand that used to be lost because *the user could not translate*.
 
-The long tail used to be unreachable. Every user's specific situation was different, rules could not cover all of them, serving the big customers meant abandoning the small ones, serving the mainstream scenarios meant skipping the edge cases. Building a product meant cutting requirements, cutting the long tail, keeping only what one rule set could cover. The long tail is finally reachable, because tokens can **think a judgment for this specific situation in the moment**, instead of forcing you to enumerate every situation up front. That does not mean the long tail will all be eaten tomorrow. It means the path now exists.
+The long tail used to be unreachable. Every user's specific situation was different, rules could not cover all of them, serving the big customers meant abandoning the small ones, serving the mainstream scenarios meant skipping the edge cases. Building a product meant cutting requirements, cutting the long tail, keeping only what one rule set could cover. The long tail is finally reachable, because tokens can **form a judgment for this specific situation in the moment**, instead of forcing you to enumerate every situation up front. That does not mean the long tail will all be eaten tomorrow. It means the path now exists.
 
 ## 4. Every AI product right now is using the LLM to simulate a person
 
@@ -87,7 +87,7 @@ Once you grant that this second track exists, the next question is: what should 
 
 If you scan the current market, the answer is unanimous: an Agent.
 
-Whether the marketing label is *AI assistant*, *agent*, *Copilot*, or *digital employee*, the underlying logic is the same. Give it a role definition. Give it a job description. Give it a set of tools. Then have it do what a human in that role would do—pick up tasks, think, call tools, produce output. AI customer service plays the support rep. AI programmer plays the engineer. AI sales plays the BD. AI researcher plays the analyst. The whole industry is acting as if the most natural thing to do with this new capability is to pour it into a virtual person.
+Whether the marketing label is *AI assistant*, *agent*, *Copilot*, or *digital employee*, the underlying logic is the same. Give it a role definition. Give it a job description. Give it a set of tools. Then have it do what a human in that role would do—pick up tasks, think, call tools, produce output. AI customer service plays the support rep. AI programmer plays the engineer. AI sales plays the sales rep. AI researcher plays the analyst. The whole industry is acting as if the most natural thing to do with this new capability is to pour it into a virtual person.
 
 If only one or two companies were doing this, it would be a product decision. When everybody is independently doing it, it is worth stopping to ask: **why a person?**
 
@@ -95,7 +95,7 @@ A big part of the answer is that, before LLMs, *thinking* only had one container
 
 This use is not wrong. It is the closest landing point that this new track can support today, and it does work in many scenarios.
 
-But it is **almost certainly not the end state**. It looks more like the first form on this track—the one we, this generation, came up with under the constraint of our own mental habits. Look back at this in a few years and the screen full of *Agent products* today will probably look very far from what mature usage of this track ends up looking like.
+But it is **almost certainly not the end state**. It looks more like the first form on this track—the one we, this generation, came up with under the constraint of our own mental habits. Look back at this in a few years and today's wave of *Agent products* will probably look very far from what mature usage of this track ends up looking like.
 
 There is a piece of not-too-distant history that makes the point.
 
@@ -111,7 +111,7 @@ The real shift took something like forty years. Someone started installing a sma
 
 The real revolution of the electric motor was not that it replaced steam. It was that someone finally figured out that *power can be installed wherever it is needed*.
 
-What we are doing with Agents right now is fundamentally building thinking-virtual-employees. One Agent per workstation, one role per job description, tasks come in one end and outputs go out the other. This structure maps almost one-to-one onto a human org chart. It works, but it does not actually take advantage of what tokens are: **thinking that can be sliced down to tiny units, embedded in any position, supplied on demand**. The Agent re-packages all of that back into the container called *a person*.
+What we are doing with Agents right now is fundamentally building virtual employees that think. One Agent per workstation, one role per job description, tasks come in one end and outputs go out the other. This structure maps almost one-to-one onto a human org chart. It works, but it does not actually take advantage of what tokens are: **thinking that can be sliced down to tiny units, embedded in any position, supplied on demand**. The Agent re-packages all of that back into the container called *a person*.
 
 This is not a knock on Agents. They are clearly useful today, and they will keep being useful for a long time, the same way central-motor factories ran for decades. But almost certainly they are not the final form.
 
@@ -119,7 +119,7 @@ This is not a knock on Agents. They are clearly useful today, and they will keep
 
 If Agents are not the destination, what is? Nobody can say for sure, the same way nobody in 1890 could have pictured Ford's assembly line. But pushing on the analogy, you can faintly see a few directions.
 
-**First, thinking may go from packaged to distributed.** Today we package tokens into an Agent because we need a complete role to plug into a real-world job. Once the engineering practice matures, tokens can sit directly where small motors sit—on every individual judgment point in the software. Behind every `if/else`, behind every place that today says *handled manually by an operator*, you can hang a fresh in-the-moment judgment. Software is no longer *rules in the core, Agent strapped on the side*. Rules and judgment are deeply interleaved, and you can no longer cleanly point at where the code ends and the model begins.
+**First, thinking may go from packaged to distributed.** Today we package tokens into an Agent because we need a complete role to plug into a real-world job. Once the engineering practice matures, tokens can sit directly where small motors sit—on every individual judgment point in the software. Behind every `if/else`, behind every place that today says *handled manually by an operator*, you can embed a fresh, in-the-moment judgment. Software is no longer *rules in the core, Agent strapped on the side*. Rules and judgment are deeply interleaved, and you can no longer cleanly point at where the code ends and the model begins.
 
 **Second, the line between mainstream flow and long tail may dissolve.** Building a product used to mean cutting requirements, because the cost of rule-codification was fixed and could only cover the mainstream; the long tail had to go. Agents softened this a bit—you could let an Agent backstop the requests rules did not cover. But it is still essentially a layered structure: *mainstream on rules, long tail on Agent*. Further out, if judgment really can be diffused into every individual node, the engineering cost gap between mainstream and long tail starts to flatten. The long tail no longer has to be treated specially, because it is already absorbed in the in-the-moment judgments scattered across the system. The range of customers a single product can serve could open up dramatically.
 
@@ -127,12 +127,12 @@ If Agents are not the destination, what is? Nobody can say for sure, the same wa
 
 These are directional guesses, not predictions. The actual form, the actual timing, the actual people who will build it first—nobody knows. The thing not to do is treat today's Agent as the end. The current product surface is not the same thing as the trajectory of the track.
 
-## 7. The next decade has just started
+## 7. How Software Evolves Next
 
 Back to where this started. *Software eats the world*, as it was said in 2011, was only ever half right. Software has never eaten the whole world. It has eaten the part of the world that could be cleanly described by rules. The other part—the demands that need *a moment of judgment* before they can be handled—has been sitting outside the whole time, because it could not be rule-codified. That is not a failure of software. It is the limit of software as an engineering artifact. Rule-codification is where its power comes from, and where its ceiling sits.
 
 What LLMs change is exactly that ceiling. Not by making software smarter, but by giving software a second path: eat the demand that rules cannot digest, and eat it through tokens. The new path does not replace the old one. They will run side by side, each handling what each can handle. But the territory software can reach into starts expanding, for the first time, beyond rules.
 
-This is not going to happen quickly. The road from *can be digitized* to *willing to use it*, from *willing to use it* to *willing to entrust it*, from *willing to entrust it* to *able to audit it*—rule-codified software took decades to walk it. Token-based software will probably walk a similar shape, and we are at the very beginning of that road. Every AI product visible today, no matter how dazzling, is still an extremely early form. To actually push this path through requires not just stronger models, but the entire engineering discipline around the model: evaluation, guardrails, observability, audit trails, accountability. Every constraint, every architecture, every engineering practice this book has been working through is, underneath, paving exactly this road.
+This is not going to happen quickly. The road from *can be digitized* to *willing to use it*, from *willing to use it* to *willing to entrust it*, from *willing to entrust it* to *able to audit it*—rule-codified software took decades to walk it. Token-based software will probably walk a similar shape, and we are at the very beginning of that road. Every AI product visible today, no matter how dazzling, is still an extremely early form. To actually push this path through requires not just stronger models, but the entire engineering discipline around the model: evaluation, guardrails, observability, audit trails, accountability. Every constraint, every architecture, every engineering practice we have discussed is, underneath, paving exactly this road.
 
-The trajectory described here also has a direct consequence for the people who make software for a living. If half the world that software could not previously eat is finally getting a path in, then the kinds of capability the industry pays for are going to shift along the same line. That is the subject of the next appendix.
+Software is eating the world—and the next decade has only just begun.

@@ -106,15 +106,21 @@ This appendix distills the core engineering judgment frameworks across all four 
 
 **Design principle:** *treat security as a continuous regression problem, not a one-time checklist; heterogeneous layers exist to prevent single-point failure, not to multiply independent probabilities.*
 
-### 3. Layered Runtime Judgment & Anti-Goodhart Defense (Chapter 13)
+### 3. Five-Layer Runtime Judgment Gates & Anti-Goodhart Defense (Chapter 13)
 
-| Gate | Mechanism | What it catches |
-|---|---|---|
-| **L1 — Static** | Compiler, type-checker, linter, SAST | Syntax, type errors, forbidden patterns |
-| **L2 — Behavioral** | Unit/integration tests + branch coverage | Functional regressions, untested paths |
-| **L3 — Differential & Meta** | Behavior diff / snapshot + **mutation testing** on core paths | Subtle semantic drift and "lying tests" (happy-path-only / mock-everything) |
-| **L4 — Maintainability** | Complexity, file/function size, duplication gates | Long-term comprehension debt |
-| **L5 — Semantic** | Non-blocking LLM-as-Judge + human review on high-risk diffs | Architectural fit and unspoken invariants |
+Shift code verification away from tired human line-by-line reading and model self-evaluation back to **deterministic-first, engineerable runtime gates**:
+
+| Layer | Mechanism | What It Catches | Determinism | Role |
+|---|---|---|---|---|
+| **L1 — Static** | Compiler, type-checker, linter, SAST | Syntax errors, type mismatches, hallucinated calls, swallowed exceptions | Highest | Zero-marginal-cost foundation |
+| **L2 — Automated Tests** | Unit, integration, and regression suites | Runtime behavior and boundary conditions | High | PR blocking floor; full run, no skipping |
+| **L3 — Behavior Diff** | Contract tests, performance baselines, snapshot diffs | Unintended side effects ("fix A, quietly break B") | High | Covers unit-test blind spots |
+| **L4 — Canary Rollout & Fast Rollback** | Staged production traffic with rapid rollback | Real-world production regressions | Medium-High | Widen observation windows and sampling rates in the AI era |
+| **L5 — LLM-as-Judge + Human Review** | Semantic review of readability, style consistency, architecture | Architectural fit and unspoken invariants | Low | **Backstop and second opinion—never the primary gate** |
+
+**Defending against lying tests and Goodhart's Law:**
+- Watch for Agents writing tests that lock in existing bugs, over-mocking real logic, or testing only the happy path.
+- Use **mutation testing** to verify that your test suite actually catches logic regressions, and pair branch coverage with **maintainability gates** (complexity, file/function size, duplication)—never optimize for a single coverage number.
 
 ### 4. Team & Organization Governance (Chapters 14–15)
 
@@ -126,3 +132,5 @@ This appendix distills the core engineering judgment frameworks across all four 
 
 - [1] Anthropic. *Prompt caching*. Claude Platform Docs. <https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching>
 - [2] OpenAI. *Prompt caching*. OpenAI API Docs. <https://platform.openai.com/docs/guides/prompt-caching>
+
+Official documentation entries were accessed in November 2026; refer to each vendor's latest documentation for current parameters and pricing details.
