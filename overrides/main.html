@@ -65,7 +65,7 @@
     "headline": {{ (page.meta.seo_title if page.meta and page.meta.seo_title else (page.meta.title if page.meta and page.meta.title else page.title)) | tojson }},
     {% if page.meta and page.meta.description %}"description": {{ page.meta.description | tojson }},
     {% endif %}"inLanguage": "zh",
-    "url": {{ (config.site_url ~ page.url) | tojson }},
+    "url": {{ (page.canonical_url if page.canonical_url else config.site_url ~ page.url) | tojson }},
     "author": {
       "@type": "Person",
       "name": "曹智轶 (caozhiyi)",

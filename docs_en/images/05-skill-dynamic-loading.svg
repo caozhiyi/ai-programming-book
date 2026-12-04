@@ -41,14 +41,14 @@
 
   <!-- Title -->
   <text x="450" y="38" text-anchor="middle" fill="#e2e8f0" font-size="22" font-weight="700" letter-spacing="1">Dynamic Skill loading</text>
-  <text x="450" y="60" text-anchor="middle" fill="#64748b" font-size="13">One Agent, different capability sets loaded per scenario</text>
+  <text x="450" y="60" text-anchor="middle" fill="#64748b" font-size="13">One Agent, different capability sets loaded across independent sessions</text>
 
   <!-- ===== Three Scenarios ===== -->
   <!-- Scenario 1: Go Backend -->
   <g filter="url(#cardShadow)" transform="translate(30, 80)">
     <rect width="270" height="180" rx="12" fill="#0a1a22" stroke="#06b6d4" stroke-width="1.5" opacity="0.95"/>
     <rect width="270" height="4" rx="2" fill="url(#goGrad)" y="0"/>
-    <text x="135" y="28" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">🌅 Morning: Go backend work</text>
+    <text x="135" y="28" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">🌅 Session A: Go backend work</text>
     <line x1="14" y1="38" x2="256" y2="38" stroke="#0a2a3a" stroke-width="0.8"/>
     <!-- Loaded Skills -->
     <text x="14" y="58" fill="#06b6d4" font-size="10" font-weight="600">Loaded Skills:</text>
@@ -78,7 +78,7 @@
   <g filter="url(#cardShadow)" transform="translate(315, 80)">
     <rect width="270" height="180" rx="12" fill="#0a1028" stroke="#3b82f6" stroke-width="1.5" opacity="0.95"/>
     <rect width="270" height="4" rx="2" fill="url(#reactGrad)" y="0"/>
-    <text x="135" y="28" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">☀️ Afternoon: React front-end</text>
+    <text x="135" y="28" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">☀️ Session B: React front-end</text>
     <line x1="14" y1="38" x2="256" y2="38" stroke="#0a1a3a" stroke-width="0.8"/>
     <text x="14" y="58" fill="#3b82f6" font-size="10" font-weight="600">Loaded Skills:</text>
     <g transform="translate(14, 66)">
@@ -106,7 +106,7 @@
   <g filter="url(#cardShadow)" transform="translate(600, 80)">
     <rect width="270" height="180" rx="12" fill="#150f28" stroke="#8b5cf6" stroke-width="1.5" opacity="0.95"/>
     <rect width="270" height="4" rx="2" fill="url(#reviewGrad)" y="0"/>
-    <text x="135" y="28" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">🌙 Evening: code review</text>
+    <text x="135" y="28" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">🌙 Session C: code review</text>
     <line x1="14" y1="38" x2="256" y2="38" stroke="#1a0f3a" stroke-width="0.8"/>
     <text x="14" y="58" fill="#8b5cf6" font-size="10" font-weight="600">Loaded Skills:</text>
     <g transform="translate(14, 66)">
@@ -135,7 +135,7 @@
     <rect width="840" height="180" rx="12" fill="#1a1508" stroke="#f59e0b" stroke-width="1.5" opacity="0.95"/>
     <rect width="840" height="4" rx="2" fill="url(#contextGrad)" y="0"/>
     <text x="420" y="28" text-anchor="middle" fill="#e2e8f0" font-size="14" font-weight="700">How context-window space is allocated</text>
-    <text x="420" y="46" text-anchor="middle" fill="#64748b" font-size="10">128K-token budget — Skill footprint needs careful management</text>
+    <text x="420" y="46" text-anchor="middle" fill="#64748b" font-size="10">Effective Context Attention Budget — Skill footprint needs careful management</text>
 
     <!-- Context bar: Good case -->
     <text x="20" y="72" fill="#10b981" font-size="10" font-weight="600">✓ Sensible loading (3 relevant Skills)</text>
@@ -177,7 +177,7 @@
 
   <!-- Key insight -->
   <g transform="translate(30, 484)">
-    <text x="450" y="-4" text-anchor="middle" fill="#f59e0b" font-size="9" font-weight="600">ℹ️ Sensible 2,600 tok (2%) vs over-loading 12,000 tok (9.4%) — 4.6× gap, and too many instructions start conflicting</text>
+    <text x="450" y="-4" text-anchor="middle" fill="#f59e0b" font-size="9" font-weight="600">ℹ️ Sensible 2,600 tok vs over-loading 12,000 tok — 4.6× gap; excess instructions dilute attention and conflict</text>
     <text x="450" y="12" text-anchor="middle" fill="#94a3b8" font-size="10">Key principle: load the most relevant Skills, not the most Skills — focused beats exhaustive</text>
   </g>
 </svg>

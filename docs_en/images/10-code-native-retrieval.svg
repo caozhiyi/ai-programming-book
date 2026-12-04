@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" font-family="'SF Pro Display', 'PingFang SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0f172a"/>
+      <stop offset="100%" style="stop-color:#1e293b"/>
+    </linearGradient>
+    <linearGradient id="docGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#8b5cf6"/>
+      <stop offset="100%" style="stop-color:#6d28d9"/>
+    </linearGradient>
+    <linearGradient id="vecGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#06b6d4"/>
+      <stop offset="100%" style="stop-color:#0e7490"/>
+    </linearGradient>
+    <linearGradient id="llmGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#f59e0b"/>
+      <stop offset="100%" style="stop-color:#d97706"/>
+    </linearGradient>
+    <linearGradient id="outGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#10b981"/>
+      <stop offset="100%" style="stop-color:#059669"/>
+    </linearGradient>
+    <marker id="arrowGray" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M 0 0 L 8 3 L 0 6 Z" fill="#64748b"/>
+    </marker>
+    <marker id="arrowCyan" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M 0 0 L 8 3 L 0 6 Z" fill="#67e8f9"/>
+    </marker>
+    <marker id="arrowAmber" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M 0 0 L 8 3 L 0 6 Z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arrowGreen" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M 0 0 L 8 3 L 0 6 Z" fill="#34d399"/>
+    </marker>
+  </defs>
+
+  <rect width="800" height="440" rx="14" fill="url(#bgGrad)"/>
+
+  <!-- Title -->
+  <text x="400" y="30" text-anchor="middle" fill="#e2e8f0" font-size="17" font-weight="700">Code-Native Retrieval (Agentic Search Loop) vs. Static RAG</text>
+
+  <!-- === Top contrast bar: One-shot Static RAG === -->
+  <g transform="translate(50, 48)">
+    <rect width="700" height="44" rx="8" fill="#1e293b" stroke="#475569" stroke-width="0.8" stroke-dasharray="4,3" opacity="0.8"/>
+    <text x="14" y="18" fill="#94a3b8" font-size="9.5" font-weight="600">Contrast · One-Shot Static RAG</text>
+    <text x="14" y="34" fill="#64748b" font-size="8.5">Query → Single vector search for Top-K text chunks → Direct generation</text>
+    <text x="686" y="26" text-anchor="end" fill="#fca5a5" font-size="8.5">✗ Breaks call graphs · Stale index · No follow-up verification</text>
+  </g>
+
+  <!-- === Main section: Code-Native Agentic Search Loop === -->
+  <text x="50" y="116" fill="#67e8f9" font-size="11" font-weight="600">Code-Native Retrieval: Model-Driven Iterative Probing &amp; Verification Loop</text>
+  <line x1="50" y1="122" x2="750" y2="122" stroke="#334155" stroke-width="0.5" stroke-dasharray="4,4"/>
+
+  <!-- Step 1: User Query -->
+  <g transform="translate(50, 174)">
+    <rect width="132" height="66" rx="8" fill="#1e293b" stroke="#8b5cf6" stroke-width="1.5"/>
+    <text x="66" y="24" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="600">👤 Coding Task</text>
+    <text x="66" y="42" text-anchor="middle" fill="#94a3b8" font-size="8.5">"Trace order state</text>
+    <text x="66" y="54" text-anchor="middle" fill="#94a3b8" font-size="8.5">idempotency checks"</text>
+  </g>
+
+  <!-- Arrow: Query -> Model -->
+  <line x1="184" y1="207" x2="226" y2="207" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrowGray)"/>
+
+  <!-- Center Loop Container -->
+  <rect x="230" y="134" width="352" height="176" rx="12" fill="#0f172a" fill-opacity="0.55" stroke="#06b6d4" stroke-width="1" stroke-dasharray="5,3"/>
+  <rect x="242" y="126" width="132" height="16" rx="4" fill="#0e7490"/>
+  <text x="308" y="137" text-anchor="middle" fill="#e0f2fe" font-size="8.5" font-weight="600">🔄 Agentic Search Loop</text>
+
+  <!-- Model Decision Box -->
+  <g transform="translate(248, 152)">
+    <rect width="316" height="46" rx="8" fill="url(#llmGrad)" opacity="0.9"/>
+    <text x="158" y="20" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">🤖 Model Decides Next Probe</text>
+    <text x="158" y="36" text-anchor="middle" fill="#fef3c7" font-size="8">Inspect map → follow defs &amp; callers → verify edge cases</text>
+  </g>
+
+  <!-- Down arrow: Model -> Tools -->
+  <line x1="330" y1="200" x2="330" y2="232" stroke="#fbbf24" stroke-width="1.5" marker-end="url(#arrowAmber)"/>
+  <text x="322" y="220" text-anchor="end" fill="#fbbf24" font-size="8">Issue probe call</text>
+
+  <!-- Up arrow: Tools -> Model -->
+  <line x1="482" y1="234" x2="482" y2="202" stroke="#67e8f9" stroke-width="1.5" marker-end="url(#arrowCyan)"/>
+  <text x="490" y="216" fill="#67e8f9" font-size="8">Live code &amp; refs</text>
+  <text x="490" y="227" fill="#94a3b8" font-size="7.5">Loop if unclear</text>
+
+  <!-- Three Code-Native Tools -->
+  <g transform="translate(244, 236)">
+    <!-- Tool 1: Repo Map -->
+    <rect x="0" y="0" width="98" height="58" rx="7" fill="#1e293b" stroke="#06b6d4" stroke-width="1.2"/>
+    <text x="49" y="19" text-anchor="middle" fill="#67e8f9" font-size="9.5" font-weight="700">🗺️ Repo Map</text>
+    <text x="49" y="35" text-anchor="middle" fill="#94a3b8" font-size="8">Symbol skeleton</text>
+    <text x="49" y="48" text-anchor="middle" fill="#64748b" font-size="7.5">Locate modules</text>
+
+    <!-- Tool 2: AST / LSP -->
+    <rect x="113" y="0" width="98" height="58" rx="7" fill="#1e293b" stroke="#06b6d4" stroke-width="1.2"/>
+    <text x="162" y="19" text-anchor="middle" fill="#67e8f9" font-size="9.5" font-weight="700">🔎 AST / LSP</text>
+    <text x="162" y="35" text-anchor="middle" fill="#94a3b8" font-size="8">Defs &amp; references</text>
+    <text x="162" y="48" text-anchor="middle" fill="#64748b" font-size="7.5">Trace call graph</text>
+
+    <!-- Tool 3: Grep / Glob / Read -->
+    <rect x="226" y="0" width="98" height="58" rx="7" fill="#1e293b" stroke="#06b6d4" stroke-width="1.2"/>
+    <text x="275" y="19" text-anchor="middle" fill="#67e8f9" font-size="9" font-weight="700">📄 Grep/Read</text>
+    <text x="275" y="35" text-anchor="middle" fill="#94a3b8" font-size="8">Exact match &amp; read</text>
+    <text x="275" y="48" text-anchor="middle" fill="#64748b" font-size="7.5">Live workspace</text>
+  </g>
+
+  <!-- Arrow: Loop -> Grounded Answer -->
+  <line x1="584" y1="207" x2="622" y2="207" stroke="#34d399" stroke-width="1.5" marker-end="url(#arrowGreen)"/>
+  <text x="603" y="199" text-anchor="middle" fill="#34d399" font-size="8">Verified</text>
+
+  <!-- Output: Grounded Answer -->
+  <g transform="translate(626, 174)">
+    <rect width="124" height="66" rx="8" fill="url(#outGrad)" opacity="0.9"/>
+    <text x="62" y="24" text-anchor="middle" fill="#fff" font-size="11" font-weight="600">✅ Grounded Answer</text>
+    <text x="62" y="42" text-anchor="middle" fill="#e2e8f0" font-size="8.5">Backed by live code</text>
+    <text x="62" y="54" text-anchor="middle" fill="#d1fae5" font-size="8">Exact files &amp; lines</text>
+  </g>
+
+  <!-- Bottom note -->
+  <g transform="translate(50, 330)">
+    <rect width="700" height="92" rx="10" fill="#1e293b" opacity="0.55"/>
+    <text x="20" y="22" fill="#f59e0b" font-size="11" font-weight="600">💡 Key Insight</text>
+    <text x="20" y="42" fill="#94a3b8" font-size="9.5">Code is a tightly linked symbol &amp; call graph, not loose prose; static chunking + vector search drops callers and types.</text>
+    <text x="20" y="60" fill="#94a3b8" font-size="9.5">Code-native search replaces passive one-shot recall with active probing: the model inspects live files and verifies in a loop.</text>
+    <text x="20" y="78" fill="#64748b" font-size="9">Rule of thumb: use RAG for large unstructured docs/specs; prefer code-native agentic search for evolving codebases.</text>
+  </g>
+</svg>

@@ -68,7 +68,6 @@ plugins:
       minify_html: true
       minify_css: true
       minify_js: true
-  - social
 
 markdown_extensions:
   - pymdownx.highlight:

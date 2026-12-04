@@ -217,7 +217,7 @@
     <line x1="12" y1="28" x2="168" y2="28" stroke="#334155" stroke-width="0.8"/>
     <text x="12" y="44" fill="#f59e0b" font-size="9" font-weight="600">Function Calling</text>
     <text x="12" y="56" fill="#64748b" font-size="9">模型的"嘴" — 表达意图</text>
-    <text x="12" y="68" fill="#64748b" font-size="9">静态绑定，编译时确定</text>
+    <text x="12" y="68" fill="#64748b" font-size="9">紧耦合私有适配 / 静态配置</text>
     <line x1="12" y1="76" x2="168" y2="76" stroke="#334155" stroke-width="0.5"/>
     <text x="12" y="90" fill="#3b82f6" font-size="9" font-weight="600">MCP</text>
     <text x="12" y="102" fill="#64748b" font-size="9">连接的"神经系统" — 路由执行</text>

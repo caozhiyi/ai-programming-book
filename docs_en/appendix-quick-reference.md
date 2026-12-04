@@ -1,141 +1,128 @@
 ---
 seo_title: "Quick Reference: Core Frameworks of AI Programming"
-description: "Three rules for organizing context, layered compression, spec design principles, the four-layer security model—15 chapters as cheat sheets."
+description: "A desk reference covering all 4 parts and 15 chapters: LLM constraints, tool/MCP/Skill choices, autonomy tiers, memory, context economics, specs, trust boundaries, judgment gates, and org governance."
 ---
 
 # Appendix A — Quick Reference
 
-This appendix compresses the core judgement frameworks from all fifteen chapters into a set of lookup tables you can pull up in the middle of real work.
+This appendix distills the core engineering judgment frameworks across all four parts and fifteen chapters into scannable lookup tables for daily work.
 
 ---
 
-## 1. Three Rules for Organizing Context (Chapter 9)
+## Part I — Underlying Model Constraints (Chapters 1–2)
 
-| Position                          | What goes here                                            | Why                                                                         |
-|-----------------------------------|-----------------------------------------------------------|-----------------------------------------------------------------------------|
-| **Front** (System Prompt)         | Behavioral constraints, role definition, core rules       | Strongest attention here, and friendly to prompt caching                    |
-| **Middle** (conversation history) | Background, reference material, prior turns               | Weakest attention—park supporting information here                          |
-| **End** (user message)            | The instruction for *this* task and its key details       | Second-strongest attention, and the closest thing to the model's output     |
-
-**Rule of thumb:** *constraints up front, background in the middle, instructions at the end.*
-
----
-
-## 2. Layered Compression Strategy (Chapter 9)
-
-| Context layer        | Compression strategy       | Intensity  | Why                                                       |
-|----------------------|----------------------------|:----------:|-----------------------------------------------------------|
-| System Prompt        | 🔒 Do not compress         | None       | Every token here changes behavior                         |
-| Tool descriptions    | ✂️ Selective injection      | Low        | Inject only the tools relevant to the current task        |
-| Conversation history | 📝 Summarize                | Medium     | Keep decisions and conclusions; drop the deliberation     |
-| Tool results         | 🗜️ Aggressive compression   | High       | Keep only the parts tied to what the agent is doing now   |
-| Memory injection     | 📊 Cap the count            | Medium     | Top-K relevant memories, with a hard cap on how many      |
-
-**The core idea:** *different layers carry different information density, so the room you have to compress them differs too. The system prompt is worth every token; tool results are usually the most redundant thing on the wire.*
+| Constraint | Underlying Mechanism | Practical Consequence |
+|---|---|---|
+| **Probabilistic next-token prediction** | Autoregressive sampling (`P(next \| prev)`) | Never assume determinism; even `temperature=0` varies under Continuous Batching / MoE routing |
+| **Causal attention & KV Cache** | Prefill attention scales as O(n²) (TTFT); Decode reads KV Cache at O(n) and is memory-bandwidth bound (TPOT) | Reading is cheap and parallel; generating output tokens is serial and expensive; KV Cache is the physical basis of Prompt Caching |
+| **Stateless multi-turn calls** | Full history is re-sent every turn | Without caching, N-turn input grows quadratically; progress belongs in code/files, not inside chat history |
+| **Attention dilution & Context Rot** | Effective recall degrades as context grows and distractors pile up | Keep constraints up front, instructions at the end, and prune irrelevant tool output aggressively |
 
 ---
 
-## 3. Three Rules of Spec Design (Chapter 11)
+## Part II — From Answering to Acting (Chapters 3–7)
 
-1. **Cross-task generality** — a spec rule should hold across many tasks, not be glued to one specific task.
-2. **Composability** — multiple specs should stack without contradicting each other.
-3. **Verifiability** — compliance with the spec should be machine-checkable: a linter, a test, or LLM-as-judge.
+### 1. Choosing Between Function Calling, MCP, and Skill (Chapters 3–5)
 
-**How the three kinds of specs stack together:**
+| Mechanism | Who decides to invoke? | What it standardizes | Best fit |
+|---|---|---|---|
+| **Native Tool / Function Calling** | Model (per-request `tools` schema) | Local runtime tools | Tightly integrated built-in primitives (`read`, `edit`, `bash`) |
+| **MCP Tools** | Model | Cross-app tool discovery & lifecycle | External systems, DBs, SaaS APIs shared across clients |
+| **MCP Resources** | Application / host | Read-only structured context | Attaching logs, schemas, or docs without tool-call overhead |
+| **MCP Prompts** | User | Reusable prompt templates | Explicit slash-command workflows |
+| **Skill (`SKILL.md`)** | Model (via progressive disclosure) | Packaged domain workflow & rules | Task-specific engineering SOPs loaded on demand (remember: append-only, no explicit unload) |
 
-| Dimension            | Persistent Behavioral Preferences        | Change-Level Spec                                 | Capability-Level Spec                                     |
-|----------------------|------------------------------------------|---------------------------------------------------|-----------------------------------------------------------|
-| Granularity          | Cross-cutting: affects every task        | Vertical slice: one change                        | Vertical slice: one capability                            |
-| Lifecycle            | Long-lived, stable, occasionally updated | Single-shot, frozen on archive                    | Lives as long as the code, evolves continuously           |
-| Entry point          | Occasional manual review and update      | Written, then frozen; new changes go in new files | Spec first, then code                                     |
-| Typical form         | `.cursor/rules`, `AGENTS.md`              | OpenSpec proposals under `changes/`               | Specs under `specs/` in OpenSpec                          |
+### 2. When to Reach for Multi-Agent (Chapter 6)
 
-**The judgement:** *cross-cutting behavioral base color goes into behavioral preferences; single-shot decision archives go into change-level specs; long-lived capability truth goes into capability-level specs. Three layers, none of them a substitute for another.*
+| Signal | Use Multi-Agent? | Engineering Note |
+|---|:---:|---|
+| Independent subtasks (parallel tests, isolated modules) | Yes | Isolate parallel writers with `git worktree` or separate sandboxes |
+| Clean context boundary needed (e.g., author vs. reviewer, heavy exploration) | Yes | Subagents are currently the cleanest way to isolate Skill/tool bloat |
+| Single tightly coupled refactor or small bug fix | No | Coordination and lossy handoff overhead outweigh gains |
+| Weak observability / no deterministic tests | No | Multi-agent amplifies single-agent failure modes |
 
----
+**Rule of thumb:** *if you are unsure whether you need multi-agent, start with a single agent and clean context resets.*
 
-## 4. The Four-Layer Security Model (Chapter 12)
+### 3. Agent Autonomy Boundaries by Reversibility (Chapter 7)
 
-| Layer | Name                  | Mechanism                                                          | What it stops                                  |
-|:-----:|-----------------------|--------------------------------------------------------------------|------------------------------------------------|
-| L1    | Input filtering       | Regex matching · keyword denylists · semantic classifiers          | Known attack patterns                          |
-| L2    | Structural isolation  | XML/JSON tag separation · role marking · data quoting              | Prompt injection                               |
-| L3    | Output validation     | Sensitive-data regex · dangerous-action allowlists · LLM-as-judge  | Information leakage and dangerous actions      |
-| L4    | Least privilege       | Read / write / dangerous tiers · sandboxes · path allowlists       | Containing the blast radius of the worst case  |
-
-**The math:** P(successful attack) = product of per-layer pass-through rates ≈ 0.5⁴ = 6.25%.
-
-**The design principle:** *each layer assumes every other layer has already failed.*
-
----
-
-## 5. When to Reach for Multi-Agent (Chapter 6)
-
-**✅ Multi-agent fits when:**
-
-- The task naturally decomposes into independent subtasks (for example, writing tests for several modules in parallel).
-- The task needs distinct roles (writing code on one side, reviewing it on the other).
-- A single agent's context window simply isn't enough.
-
-**❌ Multi-agent does not fit when:**
-
-- The task isn't actually that complex—writing one function, fixing one bug.
-- The subtasks are tightly coupled.
-- Consistency requirements are extreme (an atomic, all-or-nothing refactor).
-- Your debugging and observability story isn't mature yet.
-
-**The judgement:** *if you're not sure whether to use multi-agent, don't.*
+| Zone | Criteria | Examples | Default Policy |
+|---|---|---|---|
+| **Reversible** | Easily undone, local blast radius | Read code, run unit tests, edit local branch | Full autonomy |
+| **Gray zone** | Reversible with friction, or wide blast radius | Refactor shared modules, change dependencies, push PR | Autonomy + deterministic gate / review |
+| **Irreversible** | Cannot be cleanly undone or touches external state | Production deploy, DB migration, delete data, send external comms | Explicit human approval + hard policy block |
 
 ---
 
-## 6. Choosing an Evaluation Strategy (Chapter 13)
+## Part III — Memory, Context, and Retrieval (Chapters 8–10)
 
-| Task determinism | Examples                            | Verification method            | Cost |
-|:----------------:|-------------------------------------|--------------------------------|:----:|
-| High             | Format conversion, regex generation | Exact assertions               | $0   |
-| Medium-high      | Algorithm implementation, bug fixes | Unit-test suite                | $0   |
-| Medium-low       | Refactoring, architecture design    | Property checks + human review | $    |
-| Low              | Creative coding, document drafting  | LLM-as-judge + human review    | $$   |
+### 1. Memory Pipeline & Rule Containers (Chapter 8)
 
-**The principle:** *filter with the cheapest gate first; reserve expensive verification for the few outputs that survive the early stages.*
+| Layer | What lives here | Maintenance rule |
+|---|---|---|
+| **Project rules (`CLAUDE.md` / `AGENTS.md`)** | Shared stack norms, architecture invariants, crystallized team decisions | Versioned in Git; pruned on causal obsolescence (not calendar age) |
+| **Personal / long-term memory** | Individual preferences, cross-session episodic notes | Extractor must be allowed to emit `null`; supersede conflicts instead of blind append |
+| **Skill (`SKILL.md`)** | Task-scoped procedural capability packs | Complementary to project rules; loaded on demand |
+
+### 2. Context Layout & Prompt Caching Trade-Offs (Chapter 9)
+
+| Region | Placement | Caching & Compression Rule |
+|---|---|---|
+| **System prompt + stable rules** | Front (prefix) | Keep byte-identical across turns to preserve Prompt Cache; never compress |
+| **Tool schemas** | Front (prefix) | Avoid mutating tool lists mid-session; use Tool Search / deferred loading for large catalogs |
+| **Conversation history & tool results** | Middle | Compress tool results aggressively; **watch the Compaction vs. Cache paradox** — mid-session history rewrites bust the prefix cache, so compact at high-water thresholds rather than every few turns |
+| **Current task instruction** | End | Highest recency attention; keep crisp and verifiable |
+
+**Prompt Caching breakeven checklist[1][2]:** (1) exact token-for-token prefix match; (2) prefix meets provider minimum length; (3) repeated hits before TTL expires to amortize cache-write premium.
+
+### 3. Codebase Retrieval Strategy (Chapter 10)
+
+| Strategy | Best fit | Primary trade-off |
+|---|---|---|
+| **Classic RAG (vector chunks)** | Unstructured prose docs, design wikis | Breaks on code symbols, call chains, and rapid edits |
+| **Code-Native Index (Repo Map + AST/LSP + incremental hash/Merkle sync)** | Large monorepos, fast global navigation | Index maintenance complexity |
+| **Agentic Search (`grep`/`glob`/`read` loop)** | High-freshness, zero-index, deep multi-hop code tracing | Higher per-turn latency & tool-result token spend (cache-friendly when append-only) |
 
 ---
 
-## 7. Quick Token-Cost Math (Chapter 9)
+## Part IV — Engineering and Organization (Chapters 11–15)
 
-| Scenario                       | Estimation formula                                       | Worked example                       |
-|--------------------------------|----------------------------------------------------------|--------------------------------------|
-| Single call                    | (System + tools + history + new message) × unit price    | 14K tokens × $2.5/M = $0.035         |
-| N-turn dialogue (no caching)   | N(N+1)/2 × per-turn delta + N × fixed overhead           | 50 turns ≈ 1.82M tokens ≈ $4.56      |
-| N-turn dialogue (with caching) | Hit prefixes are billed at a discount; total is clearly below un-cached, exact ratio varies by provider and hit rate | No fixed figure; follow official pricing |
+### 1. Three Kinds of Specs (Chapter 11)
 
-**Conditions for prompt caching to actually kick in[1][2]:**
+| Dimension | Persistent Behavioral Preferences | Change-Level Spec | Capability-Level Spec |
+|---|---|---|---|
+| **Scope** | Cross-cutting across all tasks | Single vertical change | Long-lived system capability |
+| **Lifecycle** | Stable, updated occasionally | Frozen/archived once merged | Lives and evolves with the code |
+| **Key elements** | Style, conventions, hard don'ts | Proposal, design, verifiable tasks | Completion criteria, invariants, explicit non-goals |
+| **Typical form** | `.cursor/rules`, `AGENTS.md` | Archived change folder (e.g., `changes/`) | Living spec folder (e.g., `specs/`) |
 
-1. The prefix matches token-for-token.
-2. The prefix reaches the provider's minimum length (it varies by provider and model, from a few hundred to a few thousand tokens).
-3. The gap between calls stays under the cache lifetime (anywhere from a few minutes to half an hour, depending on provider and configuration).
+### 2. Four-Layer Trust Boundary Architecture (Chapter 12)
 
-The prices and cache discounts in the worked examples are for arithmetic only; actual prices vary by provider and over time, so check the official pricing.
+| Layer | Enforcement Point | Core Control |
+|---|---|---|
+| **1. Identity** | Caller / workload | Short-lived scoped credentials (STS / workload identity), never personal PATs |
+| **2. Tool policy** | Policy engine before execution | `risk_level`, `requires_confirmation`, `audit_required`, MCP description pinning |
+| **3. Data trust level** | Cross-tier gateway / Dual-LLM | Separate untrusted external inputs from privileged action planners |
+| **4. Sandbox exits** | OS / container / network boundary | Restrict filesystem, network egress, subprocesses, and secrets via `sandbox_profile` |
 
----
+**Design principle:** *treat security as a continuous regression problem, not a one-time checklist; heterogeneous layers exist to prevent single-point failure, not to multiply independent probabilities.*
 
-## 8. Reference Allocation of the Context Window (Chapter 9)
+### 3. Layered Runtime Judgment & Anti-Goodhart Defense (Chapter 13)
 
-| Region                         | Relative share  | What lives here                                            |
-|--------------------------------|:---------------:|------------------------------------------------------------|
-| System Prompt + spec           | Small           | Role definition, core rules, OpenSpec                      |
-| Skill instructions             | Medium          | The capability packs loaded for the current scenario       |
-| Tool descriptions              | Small to medium | Schemas of the tools currently available                   |
-| Memory injection               | Small           | Relevant long-term memory fragments                        |
-| RAG knowledge                  | Medium          | Retrieved code and document snippets                       |
-| Conversation history           | Medium to large | Compressed prior turns                                     |
-| **Remaining (task workspace)** | **Keep enough** | **Reserved for the current task's input and output**       |
+| Gate | Mechanism | What it catches |
+|---|---|---|
+| **L1 — Static** | Compiler, type-checker, linter, SAST | Syntax, type errors, forbidden patterns |
+| **L2 — Behavioral** | Unit/integration tests + branch coverage | Functional regressions, untested paths |
+| **L3 — Differential & Meta** | Behavior diff / snapshot + **mutation testing** on core paths | Subtle semantic drift and "lying tests" (happy-path-only / mock-everything) |
+| **L4 — Maintainability** | Complexity, file/function size, duplication gates | Long-term comprehension debt |
+| **L5 — Semantic** | Non-blocking LLM-as-Judge + human review on high-risk diffs | Architectural fit and unspoken invariants |
 
-**The judgement:** *everything that is not the task workspace—spec + Skills + tools + memory + RAG + history—has to leave the task workspace enough room to breathe. There is no universal split; it depends on the task. But once the workspace is visibly squeezed and output quality starts to slip, that is the signal to rebalance the allocation, not to keep stuffing more background into the window.*
+### 4. Team & Organization Governance (Chapters 14–15)
+
+- **Team alignment (Ch 14):** Aligning humans ≠ aligning their Agents' contexts. Translate implicit individual judgment into shared Git-versioned contracts (`AGENTS.md`, shared Skills, regression sets). Keep platform foundations centralized, but embed AI workflows inside business teams.
+- **Asset metabolism (Ch 15):** Code fails loud; Skills and specs suffer **silent rot** from causal obsolescence. Governance means **retiring stale assets cleanly** (invocation telemetry, code-change staleness alerts, Owner + TTL).
+- **Paired metrics & accountability (Ch 15):** Pair every speed metric with a quality/rework counter-metric to resist Goodhart's Law; move accountability from blaming individuals to hardening the deterministic backstop.
 
 ## References
 
 - [1] Anthropic. *Prompt caching*. Claude Platform Docs. <https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching>
 - [2] OpenAI. *Prompt caching*. OpenAI API Docs. <https://platform.openai.com/docs/guides/prompt-caching>
-
-Access date for the official documentation entries is November 2026; prices and parameters may have been updated since.

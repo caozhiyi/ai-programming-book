@@ -120,8 +120,17 @@
 
 ### 📎 附录
 
-- [附录 A · 快速参考卡片](docs/appendix-quick-reference.md) —— 关键概念速查
-- [附录 B · 30 天实践路径](docs/appendix-30-day-path.md) —— 从入门到精通的可执行计划
+#### 文章附录
+
+- [智能黑箱：关于 LLM 智能本身的几个判断](docs/llm-intelligence-blackbox.md) —— 图灵、塞尔与大模型逼我们直面的智能本质
+- [软件吃掉了世界的一半](docs/software-second-half.md) —— 从规则化到 Token 化，软件产业的下半场
+- [从 API 网关到 AI 网关](docs/ai-gateway-as-infra.md) —— 当不确定性向基础设施下沉
+- [被重新定价的工程师](docs/engineer-repricing.md) —— 稀缺性迁移与资深工程师的分化
+
+#### 工具附录
+
+- [附录 A · 快速参考卡片](docs/appendix-quick-reference.md) —— 覆盖全书 15 章的核心判断框架速查
+- [附录 B · 30 天实践路径](docs/appendix-30-day-path.md) —— 从观测机制到组织治理的可执行计划
 
 ---
 

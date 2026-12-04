@@ -217,7 +217,7 @@
     <line x1="12" y1="28" x2="168" y2="28" stroke="#334155" stroke-width="0.8"/>
     <text x="12" y="44" fill="#f59e0b" font-size="9" font-weight="600">Function Calling</text>
     <text x="12" y="56" fill="#64748b" font-size="9">The model's "mouth" — intent</text>
-    <text x="12" y="68" fill="#64748b" font-size="9">Static, fixed at compile time</text>
+    <text x="12" y="68" fill="#64748b" font-size="9">Tightly coupled glue / static config</text>
     <line x1="12" y1="76" x2="168" y2="76" stroke="#334155" stroke-width="0.5"/>
     <text x="12" y="88" fill="#3b82f6" font-size="9" font-weight="600">MCP</text>
     <text x="12" y="100" fill="#64748b" font-size="9">The "nervous system" — routing</text>

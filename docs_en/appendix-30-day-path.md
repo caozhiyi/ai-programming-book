@@ -1,205 +1,134 @@
 ---
 seo_title: "A 30-Day Practice Path for AI-Assisted Programming"
-description: "Understanding and doing are different skills. A four-week plan: know your tools, establish a spec, error handling and logging, code style."
+description: "A four-week engineering plan aligned with all 15 chapters: observe model mechanics and costs, establish specs and trust boundaries, rebuild runtime judgment gates, and scale to team governance."
 ---
 
 # Appendix B — A 30-Day Practice Path
 
-By the time you finish this book, you understand how an AI coding system actually runs. *Understanding* and *being able to use it well*, however, are still some distance apart. This appendix lays out a 30-day plan grounded in the principles of the book—not a tutorial, but a path to convert what you now know into something you do.
+Finishing this book gives you the mental model of how AI coding systems work. Turning that mental model into daily engineering habit takes deliberate practice. This 30-day path maps directly onto all four parts of the book—moving from individual observation to specs, security, runtime verification, and team-level asset governance.
 
 ---
 
-## Week 1 — Understand Your Tool
+## Week 1 — Observe the Mechanics & Cost
 
-**Goal:** Build a mechanical understanding of the AI coding tool you actually use every day.
+**Goal:** Replace intuition with direct observation of context behavior, tool traces, and token economics.
 
-**Maps to:** Chapters 1–3.
+**Maps to:** Chapters 1–4 and Chapter 9.
 
-### Day 1–2: Watch the Context Window
+### Day 1–2: Inspect Context Decay and Compaction
 
-Run a small experiment. Open a fresh session, hand the agent a task that needs at least ten steps to finish—something like *refactor the error handling in this module*. Then watch carefully.
+Pick a real task that takes 10+ steps (e.g., refactoring error handling across a module) in a fresh session.
 
-- [ ] At which step does *forgetting* start showing up? (Earlier decisions get dropped.)
-- [ ] Once the context fills up, what does the tool actually do? Truncate? Compress? Error out?
-- [ ] For the same task, does running it as one big request beat splitting it into three smaller ones, or the other way around?
+- [ ] Note at which step earlier constraints start slipping or being ignored.
+- [ ] Observe what your tool does as context fills: does it auto-summarize, truncate, or ask for a new chat?
+- [ ] Compare running the task in one long session vs. resetting cleanly (`/clear` / new session) after each committed milestone ("progress lives in code, not in chat history").
 
-**The principle you are testing:** the finite context window (Chapter 1), accumulated drift (Chapter 1), and how information piles up inside the ReAct loop (Chapter 3).
+### Day 3–4: Audit Tool Calls and Token Spend
 
-### Day 3–4: Watch Tool Calls
+Open your tool's trace/usage panel for one full end-to-end task.
 
-If your AI coding tool exposes a log or a debug panel, open it and walk through one full task end-to-end.
-
-- [ ] Which tools does the agent call, and in what order?
-- [ ] How much information comes back from each call, and how much of it is actually useful?
-- [ ] Did the agent ever pick the *wrong* tool? Why?
-
-**The principle you are testing:** the ReAct loop (Chapter 3), and why the description of a tool matters as much as the tool itself (Chapter 4).
+- [ ] Log which tools are called, in what order, and how large the returned tool outputs are.
+- [ ] Check your Prompt Cache hit rate: did mid-session tool list changes or frequent compaction break prefix caching?
+- [ ] Identify the single largest source of wasted tokens (usually unpruned logs, oversized file reads, or bloated tool catalogs).
 
 ### Day 5–7: Measure Non-Determinism
 
-Take one task. Use the exact same prompt. Run it three times. Then compare.
+Run the same non-trivial task three times with identical inputs on separate branches.
 
-- [ ] Across the three runs, is the core logic consistent?
-- [ ] Where do the differences land—variable names, code style, the implementation strategy itself?
-- [ ] Which differences can you live with, and which cross a line?
-
-**The principle you are testing:** temperature and sampling (Chapter 1), and the fact that you are operating a non-deterministic system in the first place (Chapter 13).
+- [ ] Compare where the three outputs agree vs. diverge (API shape, edge-case handling, dependencies).
+- [ ] List which divergences are harmless style choices and which violate real system invariants—those invariants are your candidates for Week 2 specs.
 
 ---
 
-## Week 2 — Establish a Spec
+## Week 2 — Establish Specs & Trust Boundaries
 
-**Goal:** Write the first usable spec file for your project.
+**Goal:** Turn implicit preferences into Git-versioned specs and lock down Agent permissions before scaling autonomy.
 
-**Maps to:** Chapters 5 and 11.
+**Maps to:** Chapters 5, 7, 11, and 12.
 
-### Day 8–9: Surface the Implicit Spec
+### Day 8–10: Separate the Three Spec Layers
 
-Look back at the past week of working with the AI. Find the places you keep correcting it.
+Audit the corrections you repeatedly gave your Agent in Week 1 and split them cleanly instead of dumping everything into one giant file:
 
-- [ ] *Don't use `fmt.Errorf`, use `errors.New`.*
-- [ ] *Use `slog`, not the standard `log` package.*
-- [ ] *Functions should not exceed 50 lines.*
-- [ ] *Error messages in English.*
+- [ ] **Persistent behavioral preferences** (`AGENTS.md` / `CLAUDE.md` / `.cursor/rules`): cross-cutting stack rules, error-handling norms, explicit prohibitions.
+- [ ] **Change-level spec**: for your next medium feature, write a brief spec with *completion criteria*, *verifiable assertions*, and *explicit non-goals* before asking the Agent to code; archive it after merge.
+- [ ] **Capability-level spec**: pick one core business capability and commit a living spec into Git alongside the code.
 
-Collect those corrections into a list. That list *is* your implicit spec; it just hasn't been written down yet.
+### Day 11–12: Extract One Real Skill
 
-### Day 10–12: Write the First Spec File
+Identify one recurring multi-step workflow (e.g., writing a migration, reviewing a PR, adding an API endpoint).
 
-Convert the implicit spec into a format your AI tool actually reads—`.cursor/rules`, `CLAUDE.md`, or whatever format your tool of choice consumes.
+- [ ] Package it as a focused Skill (`SKILL.md`) with clear trigger conditions and on-demand reference files—do not front-load everything into the always-on system prompt.
+- [ ] Verify the Agent triggers it when appropriate and does not load it on unrelated tasks.
 
-```markdown
-# Project Coding Spec
+### Day 13–14: Lock Down Your Trust Boundary
 
-## Error handling
-- Use errors.New to create errors; do not use fmt.Errorf
-- Wrap context on every error: errors.Wrap(err, "what was being done")
-- Silently dropping errors (`_ = someFunc()`) is not allowed
+Before giving an Agent more autonomy, establish the non-negotiable safety floor:
 
-## Logging
-- Use the slog package, not the standard log package
-- Log levels: Info for business events, Error only for issues that need a human
-
-## Code style
-- A single function should not exceed 50 lines
-- Error messages in English
-- Exported functions must have a doc comment
-```
-
-Then check the spec against itself.
-
-- [ ] Does each rule hold *across tasks*? (Generic enough to apply broadly, not bound to one task.)
-- [ ] Are any two rules in conflict?
-- [ ] Is each rule verifiable—can a linter or a test catch a violation?
-
-### Day 13–14: Verify the Spec Actually Works
-
-Take one task. Run it twice—once with the spec loaded, once without. Compare the output.
-
-- [ ] With the spec, does the AI's output actually match your coding style?
-- [ ] Are there rules the AI quietly ignores? Why? (Usually the wording is not specific enough.)
-- [ ] Iterate on the wording until the AI follows the rule consistently, not just sometimes.
-
-**The principle you are testing:** the four ingredients of a Skill (Chapter 5), and the evolution stages a spec goes through (Chapter 11).
+- [ ] Classify your daily Agent actions into **Reversible / Gray / Irreversible** zones (Chapter 7).
+- [ ] Remove any long-lived personal PATs or production credentials from local Agent/MCP configs; replace with scoped, short-lived credentials.
+- [ ] Verify sandbox boundaries (filesystem scope, network egress, dangerous shell commands requiring explicit confirmation).
 
 ---
 
-## Week 3 — Build an Evaluation Capability
+## Week 3 — Rebuild Runtime Judgment & Retrieval
 
-**Goal:** Stand up a minimum-viable evaluation set so you can put a number on output quality instead of *feeling* it.
+**Goal:** Shift verification from tired human eyeball review to fast, amortized deterministic gates, and optimize how the Agent finds code.
 
-**Maps to:** Chapter 13.
+**Maps to:** Chapters 8, 10, and 13.
 
-### Day 15–17: Collect Evaluation Cases
+### Day 15–16: Tune Codebase Retrieval & Project Memory
 
-From your last two weeks of AI interaction, pick ten representative tasks.
+- [ ] Observe how your Agent locates symbols across your repo: is it thrashing with blind `grep` loops or missing cross-file references?
+- [ ] Add a concise repo map / module index to your project rules so the Agent reaches the right files in fewer hops.
+- [ ] Audit existing memory/rule entries: prune anything causally obsolete due to recent refactors.
 
-- [ ] 3 tasks the AI handled well (your positive baseline).
-- [ ] 3 tasks where the output was middling (room to improve).
-- [ ] 2 tasks where the AI clearly fell short (failure modes).
-- [ ] 2 edge cases—the kind of scenario where things tend to break.
+### Day 17–19: Harden Your Layered CI Gate
 
-For each case, record:
+Build or tighten a 4-stage deterministic gate for AI-assisted PRs:
 
-- the input you handed the AI;
-- the *characteristics* of an acceptable output—not an exact match, but the properties it must satisfy;
-- how you check it: does it compile, do the tests pass, does the linter stay clean, or is this one a human judgement call?
+- [ ] **L1 (Static):** strict type-checking, linter, SAST—zero warnings allowed to be silenced with inline disable comments.
+- [ ] **L2 (Behavioral):** full unit/integration test suite plus **branch coverage** on changed files.
+- [ ] **L3 (Anti-lying-test check):** run **mutation testing** (or manual fault injection) on one Agent-written test suite to verify the tests actually fail when logic breaks.
+- [ ] **L4 (Maintainability):** enforce complexity/function-length checks so AI speed doesn't silently compound comprehension debt.
 
-### Day 18–19: Define the Quality Bar
+### Day 20–21: Audit for Goodhart's Law
 
-Set a pass criterion for the evaluation set across each dimension you care about.
+Review 3–5 recent AI-generated PRs with a skeptical lens:
 
-| Dimension              | Verification method   | Pass criterion                  |
-|------------------------|-----------------------|---------------------------------|
-| Syntactic correctness  | Compiler              | Zero errors                     |
-| Functional correctness | Unit tests            | All passing                     |
-| Spec compliance        | Linter + spec checks  | No new warnings introduced      |
-| Scope of change        | Diff size             | Touches only what is necessary  |
-
-### Day 20–21: Run a Baseline
-
-With your current setup—your spec, your tools, your context—run all ten cases through.
-
-- [ ] Record pass/fail for each case.
-- [ ] Compute the overall pass rate. That number is your baseline.
-- [ ] For the failures, do a root-cause pass: is the spec under-specified, is context missing, or is the task itself genuinely too complex?
-
-**The principle you are testing:** the shift from *assertion* to *evaluation* (Chapter 13), and the idea of an evaluation pipeline as a real engineering surface (Chapter 13).
+- [ ] Did the Agent loosen a test assertion, mock away the real logic, or add `// eslint-disable` just to make CI green?
+- [ ] Tighten your spec and CI rules to block the specific shortcut patterns you found.
 
 ---
 
-## Week 4 — Establish a Team Process
+## Week 4 — Team Alignment & Asset Metabolism
 
-**Goal:** Stand up the smallest version of a governance process that actually works.
+**Goal:** Move from individual productivity to a team and organizational loop that stays healthy over months.
 
-**Maps to:** Chapter 14.
+**Maps to:** Chapters 14 and 15.
 
-### Day 22–23: Check the Spec In
+### Day 22–24: Align Team & Agent Contexts
 
-- [ ] Commit the spec file to the project repo (versioned alongside the code, not stored in someone's notes app).
-- [ ] Write a commit message that explains what the spec is for and where it applies.
-- [ ] Tell the team it exists.
+- [ ] Commit shared `AGENTS.md` / specs and team Skills into the repository so every teammate's Agent operates on the same public contract.
+- [ ] Establish a lightweight norm: when an API or domain term changes, update the capability spec in the same PR so teammates' Agents don't stay stuck on stale assumptions.
 
-### Day 24–25: Assign Owners
+### Day 25–27: Set Up Asset Metabolism & Paired Metrics
 
-For each of these responsibilities, name the person who owns it. In a small team, one person can wear several hats; the point is that *some specific name* is attached.
+- [ ] Assign an explicit Owner and review/staleness trigger to every shared Skill and capability spec—define how stale assets get **retired**, not just added.
+- [ ] Introduce **paired metrics** for your team: pair any throughput indicator (PRs merged, cycle time) with a quality/rework counter-metric (revert rate, escaped defects, 30-day churn).
 
-- [ ] Spec maintainer — who updates the spec when the project's tech stack shifts?
-- [ ] Evaluation lead — who keeps the evaluation set healthy when new failure modes show up?
-- [ ] Model upgrade decision-maker — who has the authority to switch the underlying model?
+### Day 28–30: Retrospective & Backstop Upgrade
 
-### Day 26–27: Define Update Triggers
-
-Decide, in advance, *when* the spec and evaluation set get touched. Once the trigger is written down, you stop arguing about timing later.
-
-- [ ] Tech stack changes → update the spec.
-- [ ] A new failure mode shows up → expand the evaluation set.
-- [ ] Model upgrade → run the evaluation set as a regression before promoting.
-- [ ] Every two weeks → a 15-minute spec review, even when nothing has obviously changed.
-
-### Day 28–30: Retrospective and Iteration
-
-Look back across the 30 days.
-
-- [ ] How many revisions has your spec gone through? What changed in each one?
-- [ ] How has the evaluation set's pass rate moved relative to the baseline?
-- [ ] Are people on the team noticeably more satisfied with the AI's output, or only marginally?
-- [ ] What is the single most important thing to improve next?
+- [ ] Review one incident or near-miss from the past month: instead of asking "who didn't catch it in review?", ask **"which deterministic gate, spec, or trust boundary should have stopped it automatically?"**
+- [ ] Implement that backstop upgrade and set a recurring bi-weekly cadence to prune stale rules and Skills.
 
 ---
 
-## After the 30 Days
+## Sustainable Cadence After Day 30
 
-By the end of this path, your team should have a working spec and a knowledge-injection setup in place, and the center of gravity should be visibly shifting toward evaluation and observability—moving from *the AI can produce it* to *what the AI produces can be continuously verified*.
-
-**A sustainable cadence to keep going:**
-
-| Cadence          | What you do                                                       |
-|------------------|-------------------------------------------------------------------|
-| Daily            | Watch the AI's output and notice new failure modes as they appear |
-| Weekly           | Extend the evaluation set whenever a new failure mode is real     |
-| Bi-weekly        | A 15-minute spec review                                           |
-| Monthly          | Run the full evaluation set and look at the quality trend over time |
-| On model upgrade | Canary → evaluate → promote (or roll back)                        |
-
-**One thing to keep in mind:** none of this is a one-shot project. It is an ongoing operation. The quality of an AI system does not stay good on its own—like the code it writes for you, it has to be maintained.
+| Cadence | Action |
+|---|---|
+| **Per PR** | Spec updated alongside code; L1–L4 deterministic gates run automatically |
+| **Weekly** | Inspect newly discovered Agent shortcuts / failure modes and encode them into gates or specs |
+| **Bi-weekly** | 15-minute metabolism review: retire or update causally obsolete Skills and rules |
+| **On model/tool upgrade** | Run security & judgment regression suite before rolling out team-wide |

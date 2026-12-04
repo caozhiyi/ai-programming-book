@@ -23,16 +23,16 @@
   <g filter="url(#cardShadow)" transform="translate(40, 85)">
     <rect width="370" height="130" rx="12" fill="#0f172a" stroke="#f59e0b" stroke-width="1.2" opacity="0.95"/>
     <rect width="370" height="3" rx="1.5" fill="#f59e0b" y="0"/>
-    <text x="20" y="28" fill="#f59e0b" font-size="14" font-weight="700">① Physical limit of the context window</text>
+    <text x="20" y="28" fill="#f59e0b" font-size="14" font-weight="700">① Lossy compaction + attention dilution</text>
     <!-- Visual: a progress bar filling up -->
     <rect x="20" y="44" width="330" height="16" rx="8" fill="#1e293b" stroke="#334155" stroke-width="0.8"/>
     <rect x="20" y="44" width="250" height="16" rx="8" fill="#f59e0b" fill-opacity="0.3"/>
-    <text x="140" y="56" text-anchor="middle" fill="#fbbf24" font-size="9" font-weight="600">System Prompt + tools + Skill + history + results</text>
-    <text x="335" y="56" text-anchor="middle" fill="#64748b" font-size="8">75%</text>
+    <text x="140" y="56" text-anchor="middle" fill="#fbbf24" font-size="9" font-weight="600">System Prompt + tools + Skill + history + summary</text>
+    <text x="330" y="56" text-anchor="middle" fill="#64748b" font-size="8">Noisy</text>
     <!-- Description -->
-    <text x="20" y="80" fill="#94a3b8" font-size="10">Every ReAct iteration eats space</text>
-    <text x="20" y="96" fill="#94a3b8" font-size="10">Information in the middle is easily "forgotten"</text>
-    <text x="20" y="112" fill="#94a3b8" font-size="10">By the second half of a 30-step task, key information is buried</text>
+    <text x="20" y="80" fill="#94a3b8" font-size="10">Auto-compaction drops key decision details</text>
+    <text x="20" y="96" fill="#94a3b8" font-size="10">Long contexts dilute attention; middle info fades</text>
+    <text x="20" y="112" fill="#94a3b8" font-size="10">Late in multi-step tasks, signal-to-noise degrades</text>
   </g>
 
   <!-- ===== Bottleneck 2: Role Confusion ===== -->
@@ -127,6 +127,6 @@
     <text x="555" y="48" fill="#ef4444" font-size="12">→</text>
     <text x="580" y="48" fill="#f59e0b" font-size="10">Context grows faster</text>
     <text x="710" y="48" fill="#ef4444" font-size="12">→</text>
-    <text x="735" y="48" fill="#ef4444" font-size="10" font-weight="700">Cliff drop</text>
+    <text x="735" y="48" fill="#ef4444" font-size="10" font-weight="700">Quality drops</text>
   </g>
 </svg>

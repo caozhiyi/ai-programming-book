@@ -57,10 +57,10 @@
     <text x="65" y="22" text-anchor="middle" fill="#ef4444" font-size="11" font-weight="700">Step 3 ⚠</text>
     <text x="65" y="40" text-anchor="middle" fill="#fca5a5" font-size="9">生成分析报告</text>
     <line x1="12" y1="48" x2="118" y2="48" stroke="#334155" stroke-width="0.6"/>
-    <text x="65" y="62" text-anchor="middle" fill="#ef4444" font-size="8" font-weight="600">幻觉产生</text>
-    <text x="65" y="76" text-anchor="middle" fill="#94a3b8" font-size="7">"找到 validateUserToken</text>
-    <text x="65" y="88" text-anchor="middle" fill="#94a3b8" font-size="7">位于 auth/token.go:42"</text>
-    <text x="65" y="100" text-anchor="middle" fill="#ef4444" font-size="7" font-style="italic">实际不存在</text>
+    <text x="65" y="62" text-anchor="middle" fill="#ef4444" font-size="8" font-weight="600">语义幻觉产生</text>
+    <text x="65" y="76" text-anchor="middle" fill="#94a3b8" font-size="7">"validateUserToken 会</text>
+    <text x="65" y="88" text-anchor="middle" fill="#94a3b8" font-size="7">自动校验过期时间"</text>
+    <text x="65" y="100" text-anchor="middle" fill="#ef4444" font-size="7" font-style="italic">实际只验签名，不验过期</text>
   </g>
 
   <!-- Explosion marker -->
@@ -75,7 +75,7 @@
     <rect width="120" height="3" rx="1.5" fill="#ef4444" y="0"/>
     <text x="60" y="22" text-anchor="middle" fill="#ef4444" font-size="11" font-weight="700">Step 4</text>
     <text x="60" y="40" text-anchor="middle" fill="#fca5a5" font-size="9">基于幻觉写代码</text>
-    <text x="60" y="56" text-anchor="middle" fill="#94a3b8" font-size="7">调用不存在的函数</text>
+    <text x="60" y="56" text-anchor="middle" fill="#94a3b8" font-size="7">省略过期校验逻辑</text>
     <rect x="10" y="66" width="100" height="16" rx="4" fill="#ef4444" fill-opacity="0.08"/>
     <text x="60" y="78" text-anchor="middle" fill="#ef4444" font-size="7">错误扩散</text>
   </g>
@@ -87,7 +87,7 @@
     <rect width="120" height="3" rx="1.5" fill="#ef4444" y="0"/>
     <text x="60" y="22" text-anchor="middle" fill="#ef4444" font-size="11" font-weight="700">Step 5</text>
     <text x="60" y="40" text-anchor="middle" fill="#fca5a5" font-size="9">扩展更多功能</text>
-    <text x="60" y="56" text-anchor="middle" fill="#94a3b8" font-size="7">基于错误代码继续</text>
+    <text x="60" y="56" text-anchor="middle" fill="#94a3b8" font-size="7">基于漏洞扩展鉴权</text>
     <rect x="10" y="66" width="100" height="16" rx="4" fill="#ef4444" fill-opacity="0.08"/>
     <text x="60" y="78" text-anchor="middle" fill="#ef4444" font-size="7">偏离加深</text>
   </g>
@@ -98,8 +98,8 @@
     <rect width="100" height="90" rx="10" fill="#0f172a" stroke="#ef4444" stroke-width="1.2" opacity="0.8"/>
     <rect width="100" height="3" rx="1.5" fill="#ef4444" y="0"/>
     <text x="50" y="22" text-anchor="middle" fill="#ef4444" font-size="11" font-weight="700">Step 6+</text>
-    <text x="50" y="40" text-anchor="middle" fill="#fca5a5" font-size="9">错误修复</text>
-    <text x="50" y="56" text-anchor="middle" fill="#94a3b8" font-size="7">方向完全错误</text>
+    <text x="50" y="40" text-anchor="middle" fill="#fca5a5" font-size="9">隐患带入上线</text>
+    <text x="50" y="56" text-anchor="middle" fill="#94a3b8" font-size="7">过期 Token 仍有效</text>
     <rect x="8" y="66" width="84" height="16" rx="4" fill="#ef4444" fill-opacity="0.08"/>
     <text x="50" y="78" text-anchor="middle" fill="#ef4444" font-size="7">失控</text>
   </g>
@@ -132,7 +132,7 @@
     <text x="205" y="22" text-anchor="middle" fill="#8b5cf6" font-size="11" font-weight="700">为什么难以发现？</text>
     <text x="16" y="42" fill="#94a3b8" font-size="9">• 用户只看最终结果，不逐步检查中间过程</text>
     <text x="16" y="58" fill="#94a3b8" font-size="9">• 模型不区分"工具返回的事实"和"自己编造的信息"</text>
-    <text x="16" y="74" fill="#94a3b8" font-size="9">• 如果最终测试通过，幻觉可能完全逃过审查</text>
+    <text x="16" y="74" fill="#94a3b8" font-size="9">• 语义幻觉可通过编译，若弱测试未覆盖边界便逃过审查</text>
   </g>
 
   <g transform="translate(450, 305)">

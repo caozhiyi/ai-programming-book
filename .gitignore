@@ -1,4 +1,9 @@
-# build caches
+# build caches & outputs
 .cache/
+site/
 plugins/**/mkdocs_seo_canonical.egg-info/
 **/__pycache__/
+
+# OS files
+.DS_Store
+TERMINOLOGY_EN.md

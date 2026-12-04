@@ -159,8 +159,8 @@
   <!-- ===== Step 5: Skill Store returns full content ===== -->
   <g transform="translate(0, 365)">
     <!-- Skill Store → Agent -->
-    <rect x="380" y="0" width="200" height="14" rx="3" fill="#10b981" fill-opacity="0.08"/>
-    <text x="480" y="11" text-anchor="middle" fill="#34d399" font-size="8" font-weight="600">⑤ Return full instructions + resources + workflow</text>
+    <rect x="345" y="0" width="270" height="14" rx="3" fill="#10b981" fill-opacity="0.08"/>
+    <text x="480" y="11" text-anchor="middle" fill="#34d399" font-size="8" font-weight="600">⑤ Return instruction body (resources &amp; scripts read on demand)</text>
     <line x1="675" y1="20" x2="290" y2="20" stroke="#10b981" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#arrowGreenBack)"/>
   </g>
 
@@ -233,7 +233,7 @@
     <line x1="474" y1="46" x2="290" y2="46" stroke="#8b5cf6" stroke-width="1" stroke-dasharray="3 3" marker-end="url(#arrowPurpleBack)" opacity="0.6"/>
 
     <!-- Agent fetches and injects -->
-    <text x="378" y="60" text-anchor="middle" fill="#64748b" font-size="7">Load the new Skill, unload the old one, the loop continues</text>
+    <text x="378" y="60" text-anchor="middle" fill="#64748b" font-size="7">Load new Skill on demand, append to context (no explicit unload), loop continues</text>
     <line x1="286" y1="66" x2="470" y2="66" stroke="#f59e0b" stroke-width="1" stroke-dasharray="3 3" marker-end="url(#arrowAmber)" opacity="0.6"/>
   </g>
 

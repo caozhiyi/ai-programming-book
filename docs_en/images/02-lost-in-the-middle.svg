@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" font-family="'SF Pro Display', 'PingFang SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 336" font-family="'SF Pro Display', 'PingFang SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
   <defs>
     <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" style="stop-color:#0f172a"/>
@@ -9,9 +9,9 @@
     </filter>
   </defs>
 
-  <rect width="680" height="320" rx="12" fill="url(#bgGrad)"/>
+  <rect width="680" height="336" rx="12" fill="url(#bgGrad)"/>
 
-  <text x="340" y="26" text-anchor="middle" fill="#94a3b8" font-size="12" font-weight="600">Lost in the Middle: how attention is distributed across the context</text>
+  <text x="340" y="26" text-anchor="middle" fill="#94a3b8" font-size="12" font-weight="600">Lost in the Middle: how retrieval accuracy varies across the context</text>
 
   <!-- Attention curve area -->
   <g transform="translate(50, 45)">
@@ -20,7 +20,7 @@
     <line x1="0" y1="0" x2="0" y2="130" stroke="#334155" stroke-width="1"/>
 
     <!-- Y-axis label -->
-    <text x="-10" y="70" fill="#64748b" font-size="9" text-anchor="end" transform="rotate(-90, -10, 70)">Attention strength</text>
+    <text x="-18" y="65" fill="#64748b" font-size="9" text-anchor="middle" transform="rotate(-90, -18, 65)">Retrieval accuracy</text>
 
     <!-- U-shaped curve with fill -->
     <path d="M 0 20 C 30 25, 80 90, 140 105 C 200 115, 250 118, 290 118 C 330 118, 380 115, 440 105 C 500 90, 550 25, 580 20" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
@@ -69,6 +69,7 @@
     <text x="290" y="36" text-anchor="middle" fill="#94a3b8" font-size="10">✦ Put important information at the start or end</text>
     <text x="290" y="52" text-anchor="middle" fill="#94a3b8" font-size="10">✦ Chunk long documents instead of stuffing them whole</text>
     <text x="290" y="68" text-anchor="middle" fill="#94a3b8" font-size="10">✦ Ordering itself is prompt engineering</text>
-    <text x="290" y="82" text-anchor="middle" fill="#64748b" font-size="9" font-style="italic">A 128K window full of noise can be worse than a well-organized 4K one</text>
+    <text x="290" y="82" text-anchor="middle" fill="#64748b" font-size="9" font-style="italic">A long window full of noise can be worse than a well-organized compact context</text>
   </g>
+  <text x="340" y="324" text-anchor="middle" fill="#475569" font-size="8" font-style="italic">Note: Exact curve shapes vary by model, but long-context degradation (Context Rot) persists across models.</text>
 </svg>

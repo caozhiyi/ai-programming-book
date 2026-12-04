@@ -41,14 +41,14 @@
 
   <!-- Title -->
   <text x="450" y="38" text-anchor="middle" fill="#e2e8f0" font-size="22" font-weight="700" letter-spacing="1">Skill 动态加载</text>
-  <text x="450" y="60" text-anchor="middle" fill="#64748b" font-size="13">同一个 Agent，不同场景加载不同能力集</text>
+  <text x="450" y="60" text-anchor="middle" fill="#64748b" font-size="13">同一个 Agent，在不同独立会话中按场景加载不同能力集</text>
 
   <!-- ===== Three Scenarios ===== -->
   <!-- Scenario 1: Go Backend -->
   <g filter="url(#cardShadow)" transform="translate(30, 80)">
     <rect width="270" height="180" rx="12" fill="#0a1a22" stroke="#06b6d4" stroke-width="1.5" opacity="0.95"/>
     <rect width="270" height="4" rx="2" fill="url(#goGrad)" y="0"/>
-    <text x="135" y="28" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">🌅 上午：Go 后端开发</text>
+    <text x="135" y="28" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">🌅 独立会话 A：Go 后端开发</text>
     <line x1="14" y1="38" x2="256" y2="38" stroke="#0a2a3a" stroke-width="0.8"/>
     <!-- Loaded Skills -->
     <text x="14" y="58" fill="#06b6d4" font-size="10" font-weight="600">已加载 Skill：</text>
@@ -78,7 +78,7 @@
   <g filter="url(#cardShadow)" transform="translate(315, 80)">
     <rect width="270" height="180" rx="12" fill="#0a1028" stroke="#3b82f6" stroke-width="1.5" opacity="0.95"/>
     <rect width="270" height="4" rx="2" fill="url(#reactGrad)" y="0"/>
-    <text x="135" y="28" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">☀️ 下午：React 前端开发</text>
+    <text x="135" y="28" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">☀️ 独立会话 B：React 前端开发</text>
     <line x1="14" y1="38" x2="256" y2="38" stroke="#0a1a3a" stroke-width="0.8"/>
     <text x="14" y="58" fill="#3b82f6" font-size="10" font-weight="600">已加载 Skill：</text>
     <g transform="translate(14, 66)">
@@ -106,7 +106,7 @@
   <g filter="url(#cardShadow)" transform="translate(600, 80)">
     <rect width="270" height="180" rx="12" fill="#150f28" stroke="#8b5cf6" stroke-width="1.5" opacity="0.95"/>
     <rect width="270" height="4" rx="2" fill="url(#reviewGrad)" y="0"/>
-    <text x="135" y="28" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">🌙 晚上：代码审查</text>
+    <text x="135" y="28" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">🌙 独立会话 C：代码审查</text>
     <line x1="14" y1="38" x2="256" y2="38" stroke="#1a0f3a" stroke-width="0.8"/>
     <text x="14" y="58" fill="#8b5cf6" font-size="10" font-weight="600">已加载 Skill：</text>
     <g transform="translate(14, 66)">
@@ -135,7 +135,7 @@
     <rect width="840" height="180" rx="12" fill="#1a1508" stroke="#f59e0b" stroke-width="1.5" opacity="0.95"/>
     <rect width="840" height="4" rx="2" fill="url(#contextGrad)" y="0"/>
     <text x="420" y="28" text-anchor="middle" fill="#e2e8f0" font-size="14" font-weight="700">上下文窗口空间分配</text>
-    <text x="420" y="46" text-anchor="middle" fill="#64748b" font-size="10">128K Token 总容量 — Skill 占用需要精心管理</text>
+    <text x="420" y="46" text-anchor="middle" fill="#64748b" font-size="10">有限的有效上下文注意力预算 — Skill 占用需要精心管理</text>
 
     <!-- Context bar: Good case -->
     <text x="20" y="72" fill="#10b981" font-size="10" font-weight="600">✓ 合理加载（3 个相关 Skill）</text>
@@ -177,7 +177,7 @@
 
   <!-- Key insight -->
   <g transform="translate(30, 478)">
-    <text x="450" y="-6" text-anchor="middle" fill="#f59e0b" font-size="9" font-weight="600">ℹ️ Token 消耗对比：合理加载 2600 Token (2%) vs 过度加载 12000 Token (9.4%) — 差异 4.6×，且过多指令会产生冲突</text>
+    <text x="450" y="-6" text-anchor="middle" fill="#f59e0b" font-size="9" font-weight="600">ℹ️ Token 消耗对比：合理加载 2600 Token vs 过度加载 12000 Token — 差异 4.6×，过多指令会稀释注意力并产生冲突</text>
     <text x="450" y="12" text-anchor="middle" fill="#94a3b8" font-size="10">关键原则：加载最相关的 Skill，而非最多的 Skill — 专注比全面更重要</text>
   </g>
 </svg>

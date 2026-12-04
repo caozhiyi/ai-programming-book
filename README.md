@@ -133,7 +133,6 @@ The appendices come in two groups. The **essay appendices** sit alongside the ma
 
 - [Appendix A — Quick Reference Cards](docs_en/appendix-quick-reference.md) — fast lookup for key concepts
 - [Appendix B — A 30-Day Practice Path](docs_en/appendix-30-day-path.md) — an executable plan from beginner to comfortable
-- [Terminology](docs_en/TERMINOLOGY.md) — glossary of recurring terms
 
 ---
 

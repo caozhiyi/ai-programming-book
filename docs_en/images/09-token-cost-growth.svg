@@ -113,7 +113,7 @@
   <!-- Cost annotation -->
   <g transform="translate(90, 330)">
     <rect width="630" height="30" rx="6" fill="#1e293b" stroke="#f59e0b" stroke-width="0.5" opacity="0.7"/>
-    <text x="315" y="12" text-anchor="middle" fill="#fbbf24" font-size="9" font-weight="600">💰 Cost estimate (GPT-4o, $2.5 / 1M input tokens)</text>
+    <text x="315" y="12" text-anchor="middle" fill="#fbbf24" font-size="9" font-weight="600">💰 Cost estimate (illustrative $2.5/1M input, without Prompt Caching)</text>
     <text x="50" y="25" fill="#64748b" font-size="8">R1: $0.03</text>
     <text x="140" y="25" fill="#64748b" font-size="8">R5: $0.18</text>
     <text x="230" y="25" fill="#64748b" font-size="8">R10: $0.41</text>
