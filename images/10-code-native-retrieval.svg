@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" font-family="'SF Pro Display', 'PingFang SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0f172a"/>
+      <stop offset="100%" style="stop-color:#1e293b"/>
+    </linearGradient>
+    <linearGradient id="docGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#8b5cf6"/>
+      <stop offset="100%" style="stop-color:#6d28d9"/>
+    </linearGradient>
+    <linearGradient id="vecGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#06b6d4"/>
+      <stop offset="100%" style="stop-color:#0e7490"/>
+    </linearGradient>
+    <linearGradient id="llmGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#f59e0b"/>
+      <stop offset="100%" style="stop-color:#d97706"/>
+    </linearGradient>
+    <linearGradient id="outGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#10b981"/>
+      <stop offset="100%" style="stop-color:#059669"/>
+    </linearGradient>
+    <marker id="arrowGray" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M 0 0 L 8 3 L 0 6 Z" fill="#64748b"/>
+    </marker>
+    <marker id="arrowCyan" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M 0 0 L 8 3 L 0 6 Z" fill="#67e8f9"/>
+    </marker>
+    <marker id="arrowAmber" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M 0 0 L 8 3 L 0 6 Z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arrowGreen" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M 0 0 L 8 3 L 0 6 Z" fill="#34d399"/>
+    </marker>
+  </defs>
+
+  <rect width="800" height="440" rx="14" fill="url(#bgGrad)"/>
+
+  <!-- Title -->
+  <text x="400" y="30" text-anchor="middle" fill="#e2e8f0" font-size="17" font-weight="700">代码原生检索（Agentic Search Loop）vs 静态 RAG</text>
+
+  <!-- === Top contrast bar: One-shot Static RAG === -->
+  <g transform="translate(50, 48)">
+    <rect width="700" height="44" rx="8" fill="#1e293b" stroke="#475569" stroke-width="0.8" stroke-dasharray="4,3" opacity="0.8"/>
+    <text x="14" y="18" fill="#94a3b8" font-size="9.5" font-weight="600">对比 · 一次性静态 RAG</text>
+    <text x="14" y="34" fill="#64748b" font-size="9">查询 → 单次向量召回 Top-K 文本切片 → 直接生成</text>
+    <text x="686" y="26" text-anchor="end" fill="#fca5a5" font-size="8.5">✗ 切分破坏调用链 · 静态索引易过期 · 无法追问验证</text>
+  </g>
+
+  <!-- === Main section: Code-Native Agentic Search Loop === -->
+  <text x="50" y="116" fill="#67e8f9" font-size="11" font-weight="600">代码原生检索：模型驱动的多轮探测与验证闭环</text>
+  <line x1="50" y1="122" x2="750" y2="122" stroke="#334155" stroke-width="0.5" stroke-dasharray="4,4"/>
+
+  <!-- Step 1: User Query -->
+  <g transform="translate(50, 174)">
+    <rect width="132" height="66" rx="8" fill="#1e293b" stroke="#8b5cf6" stroke-width="1.5"/>
+    <text x="66" y="24" text-anchor="middle" fill="#e2e8f0" font-size="11.5" font-weight="600">👤 编程任务</text>
+    <text x="66" y="42" text-anchor="middle" fill="#94a3b8" font-size="8.5">"追踪订单状态机的</text>
+    <text x="66" y="54" text-anchor="middle" fill="#94a3b8" font-size="8.5">幂等校验完整链路"</text>
+  </g>
+
+  <!-- Arrow: Query -> Model -->
+  <line x1="184" y1="207" x2="226" y2="207" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrowGray)"/>
+
+  <!-- Center Loop Container -->
+  <rect x="230" y="134" width="352" height="176" rx="12" fill="#0f172a" fill-opacity="0.55" stroke="#06b6d4" stroke-width="1" stroke-dasharray="5,3"/>
+  <rect x="242" y="126" width="128" height="16" rx="4" fill="#0e7490"/>
+  <text x="306" y="137" text-anchor="middle" fill="#e0f2fe" font-size="8.5" font-weight="600">🔄 Agentic Search Loop</text>
+
+  <!-- Model Decision Box -->
+  <g transform="translate(248, 152)">
+    <rect width="316" height="46" rx="8" fill="url(#llmGrad)" opacity="0.9"/>
+    <text x="158" y="20" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">🤖 模型决策：决定下一步探测动作</text>
+    <text x="158" y="36" text-anchor="middle" fill="#fef3c7" font-size="8.5">先看骨架定位入口 → 追踪定义与调用方 → 核对边界条件</text>
+  </g>
+
+  <!-- Down arrow: Model -> Tools -->
+  <line x1="330" y1="200" x2="330" y2="232" stroke="#fbbf24" stroke-width="1.5" marker-end="url(#arrowAmber)"/>
+  <text x="322" y="220" text-anchor="end" fill="#fbbf24" font-size="8">发起工具探测</text>
+
+  <!-- Up arrow: Tools -> Model -->
+  <line x1="482" y1="234" x2="482" y2="202" stroke="#67e8f9" stroke-width="1.5" marker-end="url(#arrowCyan)"/>
+  <text x="490" y="216" fill="#67e8f9" font-size="8">返回实时源码</text>
+  <text x="490" y="227" fill="#94a3b8" font-size="7.5">证据不足则继续下钻</text>
+
+  <!-- Three Code-Native Tools -->
+  <g transform="translate(244, 236)">
+    <!-- Tool 1: Repo Map -->
+    <rect x="0" y="0" width="98" height="58" rx="7" fill="#1e293b" stroke="#06b6d4" stroke-width="1.2"/>
+    <text x="49" y="19" text-anchor="middle" fill="#67e8f9" font-size="9.5" font-weight="700">🗺️ Repo Map</text>
+    <text x="49" y="35" text-anchor="middle" fill="#94a3b8" font-size="8">目录与符号骨架</text>
+    <text x="49" y="48" text-anchor="middle" fill="#64748b" font-size="7.5">快速定位模块</text>
+
+    <!-- Tool 2: AST / LSP -->
+    <rect x="113" y="0" width="98" height="58" rx="7" fill="#1e293b" stroke="#06b6d4" stroke-width="1.2"/>
+    <text x="162" y="19" text-anchor="middle" fill="#67e8f9" font-size="9.5" font-weight="700">🔎 AST / LSP</text>
+    <text x="162" y="35" text-anchor="middle" fill="#94a3b8" font-size="8">定义与引用跳转</text>
+    <text x="162" y="48" text-anchor="middle" fill="#64748b" font-size="7.5">精准追踪调用链</text>
+
+    <!-- Tool 3: Grep / Glob / Read -->
+    <rect x="226" y="0" width="98" height="58" rx="7" fill="#1e293b" stroke="#06b6d4" stroke-width="1.2"/>
+    <text x="275" y="19" text-anchor="middle" fill="#67e8f9" font-size="9" font-weight="700">📄 Grep/Read</text>
+    <text x="275" y="35" text-anchor="middle" fill="#94a3b8" font-size="8">精确搜索与按行读</text>
+    <text x="275" y="48" text-anchor="middle" fill="#64748b" font-size="7.5">直读当前工作区</text>
+  </g>
+
+  <!-- Arrow: Loop -> Grounded Answer -->
+  <line x1="584" y1="207" x2="622" y2="207" stroke="#34d399" stroke-width="1.5" marker-end="url(#arrowGreen)"/>
+  <text x="603" y="199" text-anchor="middle" fill="#34d399" font-size="8">验证完毕</text>
+
+  <!-- Output: Grounded Answer -->
+  <g transform="translate(626, 174)">
+    <rect width="124" height="66" rx="8" fill="url(#outGrad)" opacity="0.9"/>
+    <text x="62" y="24" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="600">✅ 精准代码回答</text>
+    <text x="62" y="42" text-anchor="middle" fill="#e2e8f0" font-size="8.5">基于实时源码</text>
+    <text x="62" y="54" text-anchor="middle" fill="#d1fae5" font-size="8">精确到文件与行号</text>
+  </g>
+
+  <!-- Bottom note -->
+  <g transform="translate(50, 330)">
+    <rect width="700" height="92" rx="10" fill="#1e293b" opacity="0.55"/>
+    <text x="20" y="22" fill="#f59e0b" font-size="11" font-weight="600">💡 关键洞察</text>
+    <text x="20" y="42" fill="#94a3b8" font-size="9.5">代码不是松散文档，而是强结构的符号与调用图；静态分块 + 向量相似度容易漏掉上游调用方和类型定义。</text>
+    <text x="20" y="60" fill="#94a3b8" font-size="9.5">代码原生检索把“一次性被动召回”升级为“多轮主动探测”：模型自己决定查什么、读哪里，边查边验证，无索引过期漂移。</text>
+    <text x="20" y="78" fill="#64748b" font-size="9">适用分工：海量非结构化文档/规范适合 RAG；活跃演进的代码库与排障追踪优先用代码原生 Agentic Search。</text>
+  </g>
+</svg>
