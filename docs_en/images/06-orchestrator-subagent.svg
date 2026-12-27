@@ -23,7 +23,7 @@
 
   <!-- Title -->
   <text x="430" y="36" text-anchor="middle" fill="#e2e8f0" font-size="20" font-weight="700" letter-spacing="1">Main / sub division of labor: the basic multi-agent pattern</text>
-  <text x="430" y="56" text-anchor="middle" fill="#64748b" font-size="12">One main Agent does the split and coordination; several SubAgents each run in their own context</text>
+  <text x="430" y="56" text-anchor="middle" fill="#64748b" font-size="12">One main agent splits and coordinates; several subagents each run in their own context</text>
 
   <!-- ===== Phase 1: User Request ===== -->
   <g transform="translate(30, 80)">
@@ -51,13 +51,13 @@
 
     <rect x="16" y="118" width="148" height="50" rx="6" fill="#f59e0b" fill-opacity="0.06" stroke="#f59e0b" stroke-width="0.5"/>
     <text x="90" y="136" text-anchor="middle" fill="#fbbf24" font-size="10" font-weight="600">❷ Information dispatch</text>
-    <text x="90" y="152" text-anchor="middle" fill="#64748b" font-size="8">Give each SubAgent just what it needs</text>
+    <text x="90" y="152" text-anchor="middle" fill="#64748b" font-size="8">Pass only relevant context</text>
 
     <rect x="16" y="176" width="148" height="50" rx="6" fill="#f59e0b" fill-opacity="0.06" stroke="#f59e0b" stroke-width="0.5"/>
     <text x="90" y="194" text-anchor="middle" fill="#fbbf24" font-size="10" font-weight="600">❸ Aggregate results</text>
     <text x="90" y="210" text-anchor="middle" fill="#64748b" font-size="8">Resolve conflicts, merge results</text>
 
-    <text x="90" y="244" text-anchor="middle" fill="#475569" font-size="8" font-style="italic">Doesn't execute itself — only coordinates</text>
+    <text x="90" y="244" text-anchor="middle" fill="#475569" font-size="8" font-style="italic">Coordinates only—doesn't execute</text>
   </g>
 
   <!-- ===== Arrows: Orchestrator -> SubAgents ===== -->
@@ -76,30 +76,30 @@
   <g filter="url(#cardShadow)" transform="translate(435, 72)">
     <rect width="170" height="72" rx="10" fill="#0f172a" stroke="#3b82f6" stroke-width="1.2" opacity="0.95"/>
     <rect width="170" height="3" rx="1.5" fill="#3b82f6" y="0"/>
-    <text x="85" y="22" text-anchor="middle" fill="#3b82f6" font-size="11" font-weight="600">SubAgent A</text>
+    <text x="85" y="22" text-anchor="middle" fill="#3b82f6" font-size="11" font-weight="600">Subagent A</text>
     <text x="85" y="38" text-anchor="middle" fill="#64748b" font-size="8">Refactor the order module</text>
     <rect x="12" y="46" width="146" height="16" rx="4" fill="#3b82f6" fill-opacity="0.06"/>
-    <text x="85" y="58" text-anchor="middle" fill="#475569" font-size="7">Independent context · coding Skill</text>
+    <text x="85" y="58" text-anchor="middle" fill="#475569" font-size="7">Independent context · coding skill</text>
   </g>
 
-  <!-- SubAgent B -->
+  <!-- Subagent B -->
   <g filter="url(#cardShadow)" transform="translate(435, 164)">
     <rect width="170" height="72" rx="10" fill="#0f172a" stroke="#3b82f6" stroke-width="1.2" opacity="0.95"/>
     <rect width="170" height="3" rx="1.5" fill="#3b82f6" y="0"/>
-    <text x="85" y="22" text-anchor="middle" fill="#3b82f6" font-size="11" font-weight="600">SubAgent B</text>
+    <text x="85" y="22" text-anchor="middle" fill="#3b82f6" font-size="11" font-weight="600">Subagent B</text>
     <text x="85" y="38" text-anchor="middle" fill="#64748b" font-size="8">Refactor the payment gateway</text>
     <rect x="12" y="46" width="146" height="16" rx="4" fill="#3b82f6" fill-opacity="0.06"/>
-    <text x="85" y="58" text-anchor="middle" fill="#475569" font-size="7">Independent context · coding Skill</text>
+    <text x="85" y="58" text-anchor="middle" fill="#475569" font-size="7">Independent context · coding skill</text>
   </g>
 
-  <!-- SubAgent C -->
+  <!-- Subagent C -->
   <g filter="url(#cardShadow)" transform="translate(435, 256)">
     <rect width="170" height="72" rx="10" fill="#0f172a" stroke="#10b981" stroke-width="1.2" opacity="0.95"/>
     <rect width="170" height="3" rx="1.5" fill="#10b981" y="0"/>
-    <text x="85" y="22" text-anchor="middle" fill="#10b981" font-size="11" font-weight="600">SubAgent C</text>
+    <text x="85" y="22" text-anchor="middle" fill="#10b981" font-size="11" font-weight="600">Subagent C</text>
     <text x="85" y="38" text-anchor="middle" fill="#64748b" font-size="8">Update all tests</text>
     <rect x="12" y="46" width="146" height="16" rx="4" fill="#10b981" fill-opacity="0.06"/>
-    <text x="85" y="58" text-anchor="middle" fill="#475569" font-size="7">Independent context · test Skill</text>
+    <text x="85" y="58" text-anchor="middle" fill="#475569" font-size="7">Independent context · test skill</text>
   </g>
 
   <!-- ===== Result arrows: SubAgents -> Orchestrator ===== -->
@@ -128,7 +128,7 @@
     <text x="16" y="176" fill="#64748b" font-size="8">Other modules affected</text>
 
     <text x="16" y="198" fill="#6ee7b7" font-size="9" font-weight="600">Open issues</text>
-    <text x="16" y="212" fill="#64748b" font-size="8">Items left for other Agents</text>
+    <text x="16" y="212" fill="#64748b" font-size="8">Items left for other agents</text>
 
     <line x1="12" y1="224" x2="148" y2="224" stroke="#334155" stroke-width="0.8"/>
     <text x="80" y="242" text-anchor="middle" fill="#475569" font-size="8" font-style="italic">Compress info, keep it complete</text>
@@ -138,6 +138,6 @@
   <g transform="translate(30, 360)">
     <rect width="800" height="46" rx="10" fill="#1e293b" stroke="#334155" stroke-width="0.8" opacity="0.7"/>
     <text x="400" y="20" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="600">Key advantage: context isolation</text>
-    <text x="400" y="36" text-anchor="middle" fill="#94a3b8" font-size="10">Each SubAgent's context is "clean" — only the information relevant to its subtask; different roles run in different contexts without interfering</text>
+    <text x="400" y="36" text-anchor="middle" fill="#94a3b8" font-size="10">Each subagent gets a clean context with only its subtask's data—different roles run isolated without interfering</text>
   </g>
 </svg>

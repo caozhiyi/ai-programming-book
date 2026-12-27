@@ -68,9 +68,9 @@
   </g>
 
   <g transform="translate(140 132)">
-    <text x="0" y="0" fill="#67e8f9" font-family="'SFMono-Regular', 'Cascadia Code', 'Menlo', monospace" font-size="30" font-weight="700" letter-spacing="5">AI PROGRAMMING</text>
+    <text x="0" y="0" fill="#67e8f9" font-family="'SFMono-Regular', 'Cascadia Code', 'Menlo', monospace" font-size="30" font-weight="700" letter-spacing="5">AI CODING</text>
     <line x1="0" y1="48" x2="1320" y2="48" stroke="url(#lineGrad)" stroke-width="3"/>
-    <text x="1320" y="0" text-anchor="end" fill="#94a3b8" font-family="'SFMono-Regular', 'Cascadia Code', 'Menlo', monospace" font-size="24" letter-spacing="3">QUESTION → EXECUTION</text>
+    <text x="1320" y="0" text-anchor="end" fill="#94a3b8" font-family="'SFMono-Regular', 'Cascadia Code', 'Menlo', monospace" font-size="24" letter-spacing="3">ANSWERING → ACTING</text>
   </g>
 
   <g transform="translate(140 384)">

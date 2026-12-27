@@ -103,8 +103,8 @@
   <!-- Output -->
   <g transform="translate(638, 206)">
     <rect width="130" height="60" rx="8" fill="url(#outGrad)" opacity="0.85"/>
-    <text x="65" y="24" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">✅ Grounded answer</text>
-    <text x="65" y="42" text-anchor="middle" fill="#e2e8f0" font-size="9" opacity="0.8">Backed by project spec docs</text>
+    <text x="65" y="24" text-anchor="middle" fill="#fff" font-size="11" font-weight="600">✅ Grounded answer</text>
+    <text x="65" y="42" text-anchor="middle" fill="#e2e8f0" font-size="9" opacity="0.8">Backed by project docs</text>
   </g>
 
   <!-- Connection: vector DB to retrieval -->
@@ -124,8 +124,8 @@
   <g transform="translate(80, 290)">
     <rect width="688" height="90" rx="10" fill="#1e293b" opacity="0.5"/>
     <text x="20" y="22" fill="#f59e0b" font-size="11" font-weight="600">💡 Key insight</text>
-    <text x="20" y="42" fill="#94a3b8" font-size="10">RAG doesn't change the model — weights stay untouched. It just slots the needed knowledge into the context window on each call.</text>
-    <text x="20" y="60" fill="#94a3b8" font-size="10">The flow is transparent: the user asks; the system retrieves and injects behind the scenes; they see an AI grounded in external knowledge.</text>
+    <text x="20" y="42" fill="#94a3b8" font-size="9.5">RAG leaves model weights untouched—it simply injects retrieved knowledge into the context on each call.</text>
+    <text x="20" y="60" fill="#94a3b8" font-size="9.5">The flow is invisible to users: the system retrieves and injects docs behind the scenes for grounded answers.</text>
     <text x="20" y="78" fill="#64748b" font-size="9">Offline phase runs once (re-run when docs update); online phase runs on every query.</text>
   </g>
 </svg>

@@ -24,7 +24,7 @@
     <rect width="270" height="260" rx="14" fill="#0f172a" stroke="#f59e0b" stroke-width="1.2" opacity="0.95"/>
     <rect width="270" height="3" rx="1.5" fill="#f59e0b" y="0"/>
     <text x="135" y="26" text-anchor="middle" fill="#e2e8f0" font-size="14" font-weight="700">Star topology</text>
-    <text x="135" y="42" text-anchor="middle" fill="#64748b" font-size="10">Hub-and-Spoke</text>
+    <text x="135" y="42" text-anchor="middle" fill="#64748b" font-size="10">Hub-and-spoke</text>
 
     <!-- Orchestrator (center) -->
     <circle cx="135" cy="120" r="30" fill="#f59e0b" fill-opacity="0.15" stroke="#f59e0b" stroke-width="1.5"/>
@@ -50,8 +50,8 @@
     <!-- Pros/Cons -->
     <line x1="16" y1="196" x2="254" y2="196" stroke="#334155" stroke-width="0.8"/>
     <text x="16" y="214" fill="#10b981" font-size="9">✓ Centralized control, complete global view</text>
-    <text x="16" y="230" fill="#ef4444" font-size="9">✗ The main Agent becomes an information bottleneck</text>
-    <text x="16" y="250" fill="#64748b" font-size="9" font-style="italic">Most common — fits when subtasks are relatively independent</text>
+    <text x="16" y="230" fill="#ef4444" font-size="9">✗ Main agent becomes a bottleneck</text>
+    <text x="16" y="250" fill="#64748b" font-size="9" font-style="italic">Best for independent subtasks (most common)</text>
   </g>
 
   <!-- ===== Topology 2: Hierarchical ===== -->
@@ -59,7 +59,7 @@
     <rect width="270" height="260" rx="14" fill="#0f172a" stroke="#8b5cf6" stroke-width="1.2" opacity="0.95"/>
     <rect width="270" height="3" rx="1.5" fill="#8b5cf6" y="0"/>
     <text x="135" y="26" text-anchor="middle" fill="#e2e8f0" font-size="14" font-weight="700">Hierarchical topology</text>
-    <text x="135" y="42" text-anchor="middle" fill="#64748b" font-size="10">Hierarchical</text>
+    <text x="135" y="42" text-anchor="middle" fill="#64748b" font-size="10">Multi-level delegation</text>
 
     <!-- Top level -->
     <circle cx="135" cy="78" r="24" fill="#f59e0b" fill-opacity="0.15" stroke="#f59e0b" stroke-width="1.5"/>
@@ -90,9 +90,9 @@
     <line x1="210" y1="140" x2="222" y2="158" stroke="#3b82f6" stroke-width="0.8" opacity="0.4"/>
 
     <line x1="16" y1="196" x2="254" y2="196" stroke="#334155" stroke-width="0.8"/>
-    <text x="16" y="214" fill="#10b981" font-size="9">✓ Compresses information layer by layer, easing the bottleneck</text>
-    <text x="16" y="230" fill="#ef4444" font-size="9">✗ The deeper the hierarchy, the more information is lost</text>
-    <text x="16" y="250" fill="#64748b" font-size="9" font-style="italic">Fits large, multi-layer, complex tasks</text>
+    <text x="16" y="214" fill="#10b981" font-size="9">✓ Compresses info per layer; eases load</text>
+    <text x="16" y="230" fill="#ef4444" font-size="9">✗ Deeper trees lose more context</text>
+    <text x="16" y="250" fill="#64748b" font-size="9" font-style="italic">Best for large, multi-layer tasks</text>
   </g>
 
   <!-- ===== Topology 3: Pipeline ===== -->
@@ -100,7 +100,7 @@
     <rect width="270" height="260" rx="14" fill="#0f172a" stroke="#10b981" stroke-width="1.2" opacity="0.95"/>
     <rect width="270" height="3" rx="1.5" fill="#10b981" y="0"/>
     <text x="135" y="26" text-anchor="middle" fill="#e2e8f0" font-size="14" font-weight="700">Pipeline topology</text>
-    <text x="135" y="42" text-anchor="middle" fill="#64748b" font-size="10">Pipeline</text>
+    <text x="135" y="42" text-anchor="middle" fill="#64748b" font-size="10">Sequential handoffs</text>
 
     <!-- Pipeline stages - row 1 -->
     <rect x="16" y="60" width="66" height="38" rx="8" fill="#8b5cf6" fill-opacity="0.12" stroke="#8b5cf6" stroke-width="0.8"/>
@@ -125,12 +125,12 @@
     <path d="M 230 100 Q 230 110, 126 118" fill="none" stroke="#475569" stroke-width="1.2" marker-end="url(#arrowGray)"/>
     <line x1="126" y1="139" x2="140" y2="139" stroke="#475569" stroke-width="1.2" marker-end="url(#arrowGray)"/>
 
-    <text x="135" y="176" text-anchor="middle" fill="#94a3b8" font-size="9">Each stage = an independent Agent</text>
-    <text x="135" y="190" text-anchor="middle" fill="#94a3b8" font-size="9">The previous output is the next input</text>
+    <text x="135" y="176" text-anchor="middle" fill="#94a3b8" font-size="9">Each stage = an independent agent</text>
+    <text x="135" y="190" text-anchor="middle" fill="#94a3b8" font-size="9">Previous output feeds the next stage</text>
 
     <line x1="16" y1="196" x2="254" y2="196" stroke="#334155" stroke-width="0.8"/>
     <text x="16" y="214" fill="#10b981" font-size="9">✓ Clear responsibilities, clean context</text>
-    <text x="16" y="230" fill="#ef4444" font-size="9">✗ Inflexible — information has trouble flowing back upward</text>
-    <text x="16" y="250" fill="#64748b" font-size="9" font-style="italic">Fits tasks with clearly delimited stages</text>
+    <text x="16" y="230" fill="#ef4444" font-size="9">✗ Rigid—hard to feed info back upstream</text>
+    <text x="16" y="250" fill="#64748b" font-size="9" font-style="italic">Best for tasks with clear linear stages</text>
   </g>
 </svg>

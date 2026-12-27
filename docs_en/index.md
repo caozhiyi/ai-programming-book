@@ -1,5 +1,5 @@
 ---
-description: "An open-source book on the first principles of AI programming: how LLMs think, how agents execute, MCP and skills, memory and context design, with a 30-day path."
+description: "An open-source book on the first principles of AI coding: how LLMs execute, how agents act, MCP and skills, memory, token economics, code review, and team engineering."
 ---
 
 <div align="center">
@@ -8,101 +8,101 @@ description: "An open-source book on the first principles of AI programming: how
 
 # Preface
 
-You are almost certainly already writing code with AI.
+You're almost certainly already writing code with AI.
 
-Maybe you press Tab to accept an autocompletion in your editor. Maybe you paste a stack trace into a chat box and ask the model to track it down. Maybe you ask it, from scratch, to generate an entire CRUD module. Whatever the form, you have already felt the productivity lift AI coding brings—sometimes a lift sharp enough to be unsettling.
+Maybe you hit Tab to accept inline completions in your editor. Maybe you paste a stack trace into chat and ask a model to track down the root cause. Maybe you let an agent scaffold an entire CRUD module from scratch. Whatever workflow you use, you've already felt the productivity jump, sometimes sharp enough to feel disorienting.
 
-But you have almost certainly felt the other side of it as well. The AI hands you a confident-looking piece of code. It compiles, the logic looks right, and yet at runtime it just does not work. You ask it to fix the bug, and it patches one place while quietly introducing another. You press it on why it wrote the code that way, and it gives you an answer that sounds reasonable but does not survive a second look. And you start to wonder: does it actually *understand* my code, or is it doing some elaborate form of pattern matching?
+You've probably felt the other side too. The model hands you confident-looking code that compiles and reads cleanly, yet fails at runtime. You ask for a fix, and it patches one spot while breaking another. You ask why it made that choice, and the explanation sounds plausible until you check it against the actual codebase. Eventually the same question comes up: does it really *understand* my code, or is this just sophisticated pattern matching?
 
-That skepticism is well-founded. The model does not "understand" code—at least not in the way you understand code. It is a probabilistic prediction machine that, given a sequence of tokens in its context, predicts the next most likely token. That is not a put-down; it is a load-bearing fact. Internalizing that fact is where the effective use of AI coding tools begins.
+That skepticism is healthy. An LLM doesn't "understand" code the way you do. It's a probabilistic next-token predictor conditioned on whatever sits in its context window. That's not a criticism—it's simply how the machine works, and internalizing that fact is where effective AI engineering starts.
 
-**What this book is trying to do is help you build a complete mental model of AI coding systems—from the underlying mechanics up to engineering practice.**
+**This book's goal is to give you a coherent mental model of AI coding systems, from underlying LLM mechanics up to team and organizational engineering.**
 
-There is no shortage of AI coding tutorials. Most of them teach you *how to use it*—how to write prompts, how to configure tools, how to get better code out of the model. That is useful, but it shares one weakness: when the tool updates, when a new product form appears, when you hit a scenario the tutorial did not cover, you are right back in *trial-and-error* mode—not knowing why one approach works and another does not.
+There's no shortage of AI coding tutorials. Most focus on *how to use* a tool: prompt templates, editor settings, and quick recipes for getting cleaner diffs. Those help in the short term, but they age fast. When a tool updates, a new agent harness launches, or you hit an edge case the tutorial skipped, you're back to trial and error, guessing why one approach works and another collapses.
 
-This book takes a different route. It does not teach the tricks of any single tool; it walks you through the operating logic of an AI coding system from the ground up. None of the concepts here is a product feature that appeared out of thin air. The context window is not a *configuration parameter*; it is the physical constraint of the attention mechanism. The agent is not a *product form*; it is the inevitable architecture once tool calling exists. RAG is not a *technical solution*; it is an engineering trade-off forced by the limit of the context window. Once you understand these *whys*, you can ask the right questions when faced with any new tool, concept, or paradigm: *What problem does it solve? What is the cost? Where is its boundary?*
+This book takes a different path. Rather than cataloging tips for any single IDE, it derives how AI coding systems work from the ground up. None of the core abstractions appeared by accident: the context window reflects the physical limits of attention, agents fall naturally out of tool calling, and RAG began as an engineering workaround for finite context. Once you understand those *whys*, you can evaluate any new tool, protocol, or workflow with three concrete questions: *What problem does it solve? What cost does it introduce? Where does it break?*
 
 ## Who This Book Is For
 
-You need some real coding experience—you do not have to be a senior engineer, but you should have shipped real project code and understand what an API is, what version control is, what a code review is. You are using or about to use AI coding tools—Cursor, GitHub Copilot, Windsurf, or any LLM-based programming assistant. You want to move from *being able to use it* to *using it well*—not just having AI generate code for you, but understanding its limits and applying it the right way in the right scenarios.
+You should have real software engineering experience. You don't need to be a staff engineer, but you should have shipped production code and know your way around APIs, Git, and code review. You're using (or about to use) tools like Cursor, Claude Code, GitHub Copilot, Windsurf, or similar LLM coding assistants, and you want to move past ad-hoc prompting into deliberate systems engineering.
 
-If you have no programming background at all, this book is probably not the right starting point. If you are an ML researcher looking for the mathematical detail of the Transformer, this is also not the book for you—we focus on the engineering principles in practice, not academic derivations.
+If you have no coding background yet, start with a programming fundamentals resource first. If you're an ML researcher looking for Transformer proofs and training math, this isn't that book either; we focus on engineering mechanics in practice, not academic derivations.
 
 ## Structure of the Book
 
-The book is organized into four parts and fifteen chapters along a single progressive logical line.
+The book is organized into four parts and fifteen chapters along a single progressive chain.
 
 ### Part I — How LLMs Actually Work (Chapters 1–2)
 
-Starting from the bottom: how a large model takes in your input, how it produces its output, what the physical constraints of the context window actually are. This is the foundation everything else stands on.
+Starting from the bottom: how a model encodes your input, how attention and autoregressive decoding generate output, and what the context window's physical limits mean for every multi-turn session.
 
 - [Chapter 1 — How Large Language Models Actually Work](01.How%20Large%20Language%20Models%20Actually%20Work.md)
 - [Chapter 2 — What Interaction with an LLM Really Is](02.What%20Interaction%20with%20an%20LLM%20Really%20Is.md)
 
 ### Part II — From Answering to Acting (Chapters 3–7)
 
-From the *you ask, it answers* mode to the full mechanism by which an agent autonomously executes tasks—the ReAct loop, tool calling, the MCP protocol, Skill injection, multi-agent collaboration, and the limits and failure modes of the agent itself.
+How systems cross from chat to autonomous execution: the ReAct loop, function calling, MCP, packaged skills, multi-agent coordination, and the mathematical and behavioral limits of coding agents.
 
 - [Chapter 3 — From Answering to Acting: How Agentic Systems Work](03.From%20Answering%20to%20Acting%20How%20Agentic%20Systems%20Work.md)
 - [Chapter 4 — Standardizing Tool Use: How MCP Works](04.Standardizing%20Tool%20Use%20How%20MCP%20Works.md)
 - [Chapter 5 — Skill as a Packaged Capability](05.Skill%20as%20a%20Packaged%20Capability.md)
 - [Chapter 6 — When One Agent Is Not Enough: Multi-Agent Collaboration](06.When%20One%20Agent%20Is%20Not%20Enough.md)
-- [Chapter 7 — Agent Limits and Failure Modes](07.Agent%20Limits%20and%20Failure%20Modes.md) ⭐
+- [Chapter 7 — Agent Limits and Failure Modes](07.Agent%20Limits%20and%20Failure%20Modes.md) ★
 
-### Part III — Memory and Context (Chapters 8–10)
+### Part III — Memory and Context Engineering (Chapters 8–10)
 
-How an AI system *remembers* you—the design of the memory layer, how to use a finite context window efficiently, and how the model gets to the knowledge it needs (from classic RAG to code-native retrieval, where the act of looking things up moves from the system to the model itself).
+How an AI system carries state across sessions, how to manage token budgets and Prompt Caching inside a finite window, and how codebase retrieval has shifted from classic vector RAG to model-driven code search.
 
 - [Chapter 8 — Building Memory for AI Systems](08.Building%20Memory%20for%20AI%20Systems.md)
-- [Chapter 9 — Token Economics and the Art of Context Engineering](09.Token%20Economics%20and%20the%20Art%20of%20Context%20Engineering.md)
-- [Chapter 10 — From RAG to Code-Native Retrieval](10.From%20RAG%20to%20Code-Native%20Retrieval.md) ⭐
+- [Chapter 9 — Token Economics and the Art of Context Engineering](09.Token%20Economics%20and%20the%20Art%20of%20Context%20Engineering.md) ★
+- [Chapter 10 — From RAG to Code-Native Retrieval](10.From%20RAG%20to%20Code-Native%20Retrieval.md) ★
 
 ### Part IV — Engineering and Organization (Chapters 11–15)
 
-Individual ability to use AI is one thing; turning that ability into something an engineering system, a team, and an organization can carry over the long term is another. Specs move the model's output from *getting lucky* to *being predictable*. The trust boundary makes the agent safe to actually run. Judgment over non-deterministic code makes its output land in the repo. Coordination patterns get reordered when production-side cost collapses. And finally the organization itself has to learn how to absorb a capability whose payoff is no longer linear in headcount.
+Turning individual AI fluency into something a codebase, a team, and an organization can sustain over time: versioned specs in Git, security trust boundaries, runtime verification gates under Goodhart's Law, team coordination, and organizational asset governance.
 
-- [Chapter 11 — From Prompts to OpenSpec: When Requirements Become Engineering Artifacts](11.From%20Prompts%20to%20OpenSpec.md)
-- [Chapter 12 — Security and Alignment: The Trust Boundary of AI Systems](12.Security%20and%20Alignment.md)
-- [Chapter 13 — Rebuilding Judgment: How AI-Written Code Should Be Reviewed](13.Rebuilding%20Judgment.md)
-- [Chapter 14 — When AI Enters the Team: Reordering Coordination](14.When%20AI%20Enters%20the%20Team.md)
-- [Chapter 15 — When AI Enters the Organization: From Tool to Capability Foundation](15.When%20AI%20Enters%20the%20Organization.md)
+- [Chapter 11 — Spec-Driven Development: When Requirements Become Engineering Artifacts](11.From%20Prompts%20to%20OpenSpec.md)
+- [Chapter 12 — Security and Alignment: Trust Boundaries in AI Systems](12.Security%20and%20Alignment.md)
+- [Chapter 13 — Rebuilding Judgment: How AI-Written Code Should Be Reviewed](13.Rebuilding%20Judgment.md) ★
+- [Chapter 14 — When AI Enters the Team: Reordering Coordination](14.When%20AI%20Enters%20the%20Team.md) ★
+- [Chapter 15 — When AI Enters the Organization: From Tooling to Organizational Capability](15.When%20AI%20Enters%20the%20Organization.md) ★
 
-The four parts form a progression. Without understanding how the model works, you cannot understand why agents are designed the way they are. Without understanding agents, you cannot understand why context engineering matters. Without context engineering, you cannot make the right architectural choices. Without engineering and organizational discipline, none of those choices survive contact with a real team. Each part is the prerequisite for the next.
+Each part builds on the one before it. Without model mechanics, agent architectures look arbitrary. Without agent mechanics, context engineering feels like prompt trivia. Without context engineering, you can't make sound architecture calls. And without engineering and team discipline, individual gains evaporate as soon as code hits a shared repository.
 
 ## How to Read This Book
 
-If you have time, read it from cover to cover. The end of every chapter naturally raises the question the next chapter is going to answer; that logical chain itself is the best path through an AI coding system.
+If you have the time, read straight through. Each chapter ends by exposing the exact bottleneck the next chapter solves.
 
-If you do not have time, scan the part headings above to find the question you are currently stuck on, then drop into the chapter directly. Each chapter is designed to read on its own, with cross-references back to earlier chapters where the dependency is real.
+If you're pressed for time, jump directly to the problem you're fighting today. Every chapter stands on its own and links back to earlier sections whenever a dependency matters.
 
-Specific product features, model capabilities, and prices in this book are as of 2026; wherever a passage depends on them, the date is marked, and each chapter ends with its references.
+Specific product features, model behaviors, and pricing figures reflect 2026 conditions; time-sensitive passages are dated, and each chapter closes with its references.
 
-One thing worth saying up front: this book is not going to age out quickly. The product form of AI coding tools will keep shifting—today's Cursor may be replaced by something else tomorrow. But the underlying principles will not shift on the same clock—the mechanics of tokenization, the physical constraints of attention, the execution logic of an agent, how to judge and govern non-deterministic output—those are dictated by the architecture of large models themselves and are not invalidated by any single product update. This book aims to give you the underlying principles, not just hand you a set of recipes.
+One promise up front: the core material here ages slowly. Today's editors and agent harnesses will evolve or get replaced, but tokenization, attention constraints, compounding multi-step error rates, and verifying non-deterministic code are baked into how LLMs work. The point of this book is to hand you those durable mechanics rather than a list of perishable tricks.
 
 ## Appendices
 
-The appendices come in two groups. The **essay appendices** are extended reflections that sit alongside the main fifteen chapters, looking at the same shift through three different time scales—the industry, the infrastructure, the engineer's career—and one underlying reflection on what an LLM actually is. They are written in the same voice as the main text and are meant to be read like the rest of the book. The **reference appendices** are the practical companions: a quick reference for everyday lookups, and a thirty-day path for putting the ideas into practice.
+The appendices fall into two groups. The **essay appendices** step back from day-to-day coding to examine the same shift at three broader scales (industry, infrastructure, and engineering careers), plus an essay on what LLM intelligence actually is. The **reference appendices** are practical desk companions: one-page decision frameworks across all fifteen chapters, and a thirty-day rollout path.
 
 ### Essay Appendices
 
-- [Appendix I — It Is Not a Lesser Human: Notes on What LLMs Actually Are](appendix-llm-intelligence-blackbox.md)
+- [Appendix I — Not a Lesser Human: Notes on What LLMs Actually Are](appendix-llm-intelligence-blackbox.md)
 - [Appendix II — Software Ate Only Half the World: From Rule-Based to Token-Based](appendix-software-second-half.md)
 - [Appendix III — From API Gateway to AI Gateway: When Infrastructure Is Stretched by Tokens](appendix-ai-gateway-as-infra.md)
 - [Appendix IV — The Repriced Engineer: The Second Half of Software Engineering](appendix-engineer-repricing.md)
 
 ### Reference Appendices
 
-- [Appendix A — Quick Reference](appendix-quick-reference.md)
+- [Appendix A — Quick Reference Cards](appendix-quick-reference.md)
 - [Appendix B — A 30-Day Practice Path](appendix-30-day-path.md)
 
 ---
 
 ## About the Author
 
-**Zhiyi Cao** (caozhiyi), system architect with ten years of engineering experience, focused on distributed systems, high-performance networking, low-level systems development, and AI engineering—the systems-engineering questions that surface only when large models meet production. Currently working on infrastructure at a leading cloud provider.
+**Zhiyi Cao** (caozhiyi) is a systems architect with 10+ years of experience in distributed systems, high-performance networking, low-level infrastructure, and AI engineering at a major cloud provider. This book grew out of the systems problems that only surface when LLMs meet real production codebases and teams.
 
 - **Website**: [caozhiyi.cc](https://caozhiyi.cc)
 - **GitHub**: [github.com/caozhiyi](https://github.com/caozhiyi)
 - **Email**: [caozhiyi5@gmail.com](mailto:caozhiyi5@gmail.com)
 
-> If this book helped you make sense of how AI coding systems actually work, consider giving the [GitHub repository](https://github.com/caozhiyi/ai-programming-book) a star—it means a lot to the author.
+> If this book sharpened how you think about AI coding systems, consider starring the [GitHub repository](https://github.com/caozhiyi/ai-programming-book). It's the clearest signal an author can get.

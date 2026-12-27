@@ -115,7 +115,7 @@
 
     <!-- Truncation warning -->
     <g transform="translate(16, 316)">
-      <text x="244" y="14" text-anchor="middle" fill="#ef4444" font-size="9" opacity="0.7">⚠ Once the window fills up, the oldest messages are truncated — not "vaguely remembered," but gone</text>
+      <text x="244" y="14" text-anchor="middle" fill="#ef4444" font-size="9" opacity="0.7">⚠ When the window fills up, the oldest messages get truncated—not faded, just gone</text>
     </g>
   </g>
 
@@ -157,9 +157,9 @@
     <text x="140" y="26" text-anchor="middle" fill="#e2e8f0" font-size="14" font-weight="700">Core insight</text>
     <line x1="20" y1="36" x2="260" y2="36" stroke="#334155" stroke-width="1"/>
     <text x="20" y="56" fill="#94a3b8" font-size="10">✦ Every turn is processed from scratch</text>
-    <text x="20" y="74" fill="#94a3b8" font-size="10">✦ "Memory" = past messages still in the window</text>
+    <text x="20" y="74" fill="#94a3b8" font-size="10">✦ "Memory" = history still in the window</text>
     <text x="20" y="92" fill="#94a3b8" font-size="10">✦ Context quality matters more than volume</text>
-    <text x="20" y="112" fill="#64748b" font-size="9" font-style="italic">At its core: strings concatenated into a bounded text box</text>
+    <text x="20" y="112" fill="#64748b" font-size="9" font-style="italic">Core: strings concatenated in a bounded box</text>
   </g>
 
   <!-- ==================== BOTTOM LEGEND ==================== -->
@@ -186,7 +186,7 @@
       <rect width="240" height="36" rx="8" fill="#10b981" fill-opacity="0.1" stroke="#10b981" stroke-width="0.8"/>
       <circle cx="16" cy="18" r="6" fill="#10b981"/>
       <text x="30" y="15" fill="#6ee7b7" font-size="11" font-weight="600">Agent era</text>
-      <text x="30" y="30" fill="#64748b" font-size="9">Planned execution → autonomous delegation</text>
+      <text x="30" y="30" fill="#64748b" font-size="9">Planned execution → autonomy</text>
     </g>
   </g>
 </svg>

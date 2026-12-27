@@ -47,11 +47,11 @@
   <text x="450" y="64" text-anchor="middle" fill="#64748b" font-size="13">The four core ingredients of a capability pack</text>
 
   <!-- Central Skill Package -->
-  <g filter="url(#cardShadow)" transform="translate(330, 85)">
-    <rect width="240" height="70" rx="14" fill="#0a2018" stroke="#10b981" stroke-width="2" opacity="0.95"/>
-    <rect width="240" height="4" rx="2" fill="url(#skillGrad)" y="0"/>
-    <text x="120" y="30" text-anchor="middle" fill="#e2e8f0" font-size="18" font-weight="700">📦 Skill</text>
-    <text x="120" y="52" text-anchor="middle" fill="#34d399" font-size="11">A reusable bundle of instructions and resources</text>
+  <g filter="url(#cardShadow)" transform="translate(290, 85)">
+    <rect width="320" height="70" rx="14" fill="#0a2018" stroke="#10b981" stroke-width="2" opacity="0.95"/>
+    <rect width="320" height="4" rx="2" fill="url(#skillGrad)" y="0"/>
+    <text x="160" y="30" text-anchor="middle" fill="#e2e8f0" font-size="18" font-weight="700">📦 Skill</text>
+    <text x="160" y="52" text-anchor="middle" fill="#34d399" font-size="11">A reusable bundle of instructions and resources</text>
   </g>
 
   <!-- Connecting lines from center to four elements -->
@@ -74,9 +74,9 @@
       <text x="12" y="16" text-anchor="middle" fill="#f59e0b" font-size="12">📋</text>
     </g>
     <text x="44" y="24" fill="#e2e8f0" font-size="14" font-weight="700">Behavioral instructions</text>
-    <text x="366" y="24" text-anchor="end" fill="#64748b" font-size="10">Instructions</text>
+    <text x="366" y="24" text-anchor="end" fill="#64748b" font-size="10">Rules &amp; style</text>
     <line x1="14" y1="36" x2="366" y2="36" stroke="#2a1a08" stroke-width="0.8"/>
-    <text x="14" y="54" fill="#94a3b8" font-size="10">A set of rules telling the Agent "how you should do it"</text>
+    <text x="14" y="54" fill="#94a3b8" font-size="10">A set of rules telling the agent "how to do it"</text>
     <g transform="translate(14, 64)">
       <rect width="350" height="18" rx="4" fill="#f59e0b" fill-opacity="0.06"/>
       <text x="8" y="13" fill="#fbbf24" font-size="9" font-family="monospace">"Error handling must use fmt.Errorf("ctx: %w", err)"</text>
@@ -99,13 +99,13 @@
       <circle cx="12" cy="12" r="12" fill="#3b82f6" fill-opacity="0.2" stroke="#3b82f6" stroke-width="1"/>
       <text x="12" y="16" text-anchor="middle" fill="#3b82f6" font-size="12">📚</text>
     </g>
-    <text x="44" y="24" fill="#e2e8f0" font-size="14" font-weight="700">Reference Resources</text>
-    <text x="366" y="24" text-anchor="end" fill="#64748b" font-size="10">Resources</text>
+    <text x="44" y="24" fill="#e2e8f0" font-size="14" font-weight="700">Reference resources</text>
+    <text x="366" y="24" text-anchor="end" fill="#64748b" font-size="10">On-demand context</text>
     <line x1="14" y1="36" x2="366" y2="36" stroke="#0a1a3a" stroke-width="0.8"/>
-    <text x="14" y="54" fill="#94a3b8" font-size="10">External knowledge read on demand only when referenced and needed</text>
+    <text x="14" y="54" fill="#94a3b8" font-size="10">External knowledge loaded on demand when needed</text>
     <g transform="translate(14, 64)">
       <rect width="110" height="52" rx="6" fill="#3b82f6" fill-opacity="0.08" stroke="#3b82f6" stroke-width="0.6"/>
-      <text x="55" y="20" text-anchor="middle" fill="#60a5fa" font-size="9">📄 Architecture-design docs</text>
+      <text x="55" y="20" text-anchor="middle" fill="#60a5fa" font-size="9">📄 Architecture docs</text>
       <text x="55" y="38" text-anchor="middle" fill="#475569" font-size="8">design.md</text>
     </g>
     <g transform="translate(134, 64)">
@@ -129,30 +129,30 @@
       <text x="12" y="16" text-anchor="middle" fill="#8b5cf6" font-size="12">🔄</text>
     </g>
     <text x="44" y="24" fill="#e2e8f0" font-size="14" font-weight="700">Workflow definition</text>
-    <text x="366" y="24" text-anchor="end" fill="#64748b" font-size="10">Workflow</text>
+    <text x="366" y="24" text-anchor="end" fill="#64748b" font-size="10">Step sequence</text>
     <line x1="14" y1="36" x2="366" y2="36" stroke="#1a0f3a" stroke-width="0.8"/>
     <text x="14" y="54" fill="#94a3b8" font-size="10">Predefined multi-step execution flow</text>
     <!-- Flow steps -->
     <g transform="translate(14, 66)">
-      <rect width="66" height="28" rx="6" fill="#8b5cf6" fill-opacity="0.15" stroke="#8b5cf6" stroke-width="0.8"/>
-      <text x="33" y="18" text-anchor="middle" fill="#a78bfa" font-size="9">Style check</text>
+      <rect width="78" height="28" rx="6" fill="#8b5cf6" fill-opacity="0.15" stroke="#8b5cf6" stroke-width="0.8"/>
+      <text x="39" y="18" text-anchor="middle" fill="#a78bfa" font-size="9">Style check</text>
     </g>
-    <text x="86" y="84" fill="#8b5cf6" font-size="12">→</text>
-    <g transform="translate(98, 66)">
-      <rect width="66" height="28" rx="6" fill="#8b5cf6" fill-opacity="0.15" stroke="#8b5cf6" stroke-width="0.8"/>
-      <text x="33" y="18" text-anchor="middle" fill="#a78bfa" font-size="9">Error check</text>
+    <text x="95" y="84" fill="#8b5cf6" font-size="11">→</text>
+    <g transform="translate(105, 66)">
+      <rect width="78" height="28" rx="6" fill="#8b5cf6" fill-opacity="0.15" stroke="#8b5cf6" stroke-width="0.8"/>
+      <text x="39" y="18" text-anchor="middle" fill="#a78bfa" font-size="9">Error check</text>
     </g>
-    <text x="170" y="84" fill="#8b5cf6" font-size="12">→</text>
-    <g transform="translate(182, 66)">
-      <rect width="66" height="28" rx="6" fill="#8b5cf6" fill-opacity="0.15" stroke="#8b5cf6" stroke-width="0.8"/>
-      <text x="33" y="18" text-anchor="middle" fill="#a78bfa" font-size="9">Security check</text>
+    <text x="186" y="84" fill="#8b5cf6" font-size="11">→</text>
+    <g transform="translate(196, 66)">
+      <rect width="78" height="28" rx="6" fill="#8b5cf6" fill-opacity="0.15" stroke="#8b5cf6" stroke-width="0.8"/>
+      <text x="39" y="18" text-anchor="middle" fill="#a78bfa" font-size="9">Security check</text>
     </g>
-    <text x="254" y="84" fill="#8b5cf6" font-size="12">→</text>
-    <g transform="translate(266, 66)">
-      <rect width="66" height="28" rx="6" fill="#8b5cf6" fill-opacity="0.15" stroke="#8b5cf6" stroke-width="0.8"/>
-      <text x="33" y="18" text-anchor="middle" fill="#a78bfa" font-size="9">Generate report</text>
+    <text x="277" y="84" fill="#8b5cf6" font-size="11">→</text>
+    <g transform="translate(287, 66)">
+      <rect width="78" height="28" rx="6" fill="#8b5cf6" fill-opacity="0.15" stroke="#8b5cf6" stroke-width="0.8"/>
+      <text x="39" y="18" text-anchor="middle" fill="#a78bfa" font-size="9">Write report</text>
     </g>
-    <text x="14" y="114" fill="#64748b" font-size="9" font-style="italic">The Agent doesn't plan the flow itself — it follows predefined steps</text>
+    <text x="14" y="114" fill="#64748b" font-size="9" font-style="italic">The agent doesn't plan the flow itself—it follows predefined steps</text>
   </g>
 
   <!-- ===== Element 4: Tool Orchestration (Right Bottom) ===== -->
@@ -164,7 +164,7 @@
       <text x="12" y="16" text-anchor="middle" fill="#ec4899" font-size="12">🔧</text>
     </g>
     <text x="44" y="24" fill="#e2e8f0" font-size="14" font-weight="700">Tool orchestration</text>
-    <text x="366" y="24" text-anchor="end" fill="#64748b" font-size="10">Tool Orchestration</text>
+    <text x="366" y="24" text-anchor="end" fill="#64748b" font-size="10">Execution order</text>
     <line x1="14" y1="36" x2="366" y2="36" stroke="#2a0a1a" stroke-width="0.8"/>
     <text x="14" y="54" fill="#94a3b8" font-size="10">Specifies which tools to use and in what order</text>
     <!-- Tool chain -->

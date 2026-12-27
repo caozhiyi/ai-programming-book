@@ -16,7 +16,7 @@
   <rect width="860" height="480" rx="16" fill="url(#bgGrad)"/>
 
   <!-- Title -->
-  <text x="430" y="38" text-anchor="middle" fill="#e2e8f0" font-size="20" font-weight="700" letter-spacing="1">The four structural bottlenecks of a single Agent</text>
+  <text x="430" y="38" text-anchor="middle" fill="#e2e8f0" font-size="20" font-weight="700" letter-spacing="1">The four structural bottlenecks of a single agent</text>
   <text x="430" y="58" text-anchor="middle" fill="#64748b" font-size="12">These bottlenecks don't disappear as models get smarter — they amplify each other into a vicious cycle</text>
 
   <!-- ===== Bottleneck 1: Context Window ===== -->
@@ -27,7 +27,7 @@
     <!-- Visual: a progress bar filling up -->
     <rect x="20" y="44" width="330" height="16" rx="8" fill="#1e293b" stroke="#334155" stroke-width="0.8"/>
     <rect x="20" y="44" width="250" height="16" rx="8" fill="#f59e0b" fill-opacity="0.3"/>
-    <text x="140" y="56" text-anchor="middle" fill="#fbbf24" font-size="9" font-weight="600">System Prompt + tools + Skill + history + summary</text>
+    <text x="145" y="56" text-anchor="middle" fill="#fbbf24" font-size="9" font-weight="600">System prompt + tools + skills + history</text>
     <text x="330" y="56" text-anchor="middle" fill="#64748b" font-size="8">Noisy</text>
     <!-- Description -->
     <text x="20" y="80" fill="#94a3b8" font-size="10">Auto-compaction drops key decision details</text>
@@ -41,19 +41,19 @@
     <rect width="370" height="3" rx="1.5" fill="#8b5cf6" y="0"/>
     <text x="20" y="28" fill="#8b5cf6" font-size="14" font-weight="700">② Role confusion</text>
     <!-- Visual: two overlapping circles -->
-    <circle cx="130" cy="80" r="30" fill="#3b82f6" fill-opacity="0.1" stroke="#3b82f6" stroke-width="1"/>
-    <text x="115" y="76" fill="#93c5fd" font-size="9">Create</text>
-    <text x="115" y="90" fill="#93c5fd" font-size="9">Pattern</text>
-    <circle cx="180" cy="80" r="30" fill="#ef4444" fill-opacity="0.1" stroke="#ef4444" stroke-width="1"/>
-    <text x="195" y="76" fill="#fca5a5" font-size="9">Critic</text>
-    <text x="195" y="90" fill="#fca5a5" font-size="9">Pattern</text>
+    <circle cx="105" cy="80" r="32" fill="#3b82f6" fill-opacity="0.1" stroke="#3b82f6" stroke-width="1"/>
+    <text x="95" y="76" text-anchor="middle" fill="#93c5fd" font-size="9">Author</text>
+    <text x="95" y="89" text-anchor="middle" fill="#93c5fd" font-size="9">mode</text>
+    <circle cx="160" cy="80" r="32" fill="#ef4444" fill-opacity="0.1" stroke="#ef4444" stroke-width="1"/>
+    <text x="170" y="76" text-anchor="middle" fill="#fca5a5" font-size="9">Critic</text>
+    <text x="170" y="89" text-anchor="middle" fill="#fca5a5" font-size="9">mode</text>
     <!-- Overlap zone -->
-    <text x="155" y="82" text-anchor="middle" fill="#f59e0b" font-size="10" font-weight="700">?</text>
+    <text x="132" y="83" text-anchor="middle" fill="#f59e0b" font-size="10" font-weight="700">?</text>
     <!-- Description -->
-    <text x="230" y="68" fill="#94a3b8" font-size="10">Writing vs reviewing</text>
-    <text x="230" y="84" fill="#94a3b8" font-size="10">In the same context</text>
-    <text x="230" y="100" fill="#94a3b8" font-size="10">Roles interfere</text>
-    <text x="20" y="120" fill="#64748b" font-size="9" font-style="italic">Grading your own essay — the brain quietly fills in the gaps</text>
+    <text x="215" y="68" fill="#94a3b8" font-size="10">Writing vs reviewing</text>
+    <text x="215" y="84" fill="#94a3b8" font-size="10">In the same context</text>
+    <text x="215" y="100" fill="#94a3b8" font-size="10">Roles interfere</text>
+    <text x="20" y="120" fill="#64748b" font-size="9" font-style="italic">Grading your own essay—the brain glosses over its own gaps</text>
   </g>
 
   <!-- ===== Bottleneck 3: Skill Conflict ===== -->
@@ -63,14 +63,14 @@
     <text x="20" y="28" fill="#10b981" font-size="14" font-weight="700">③ Capability conflict</text>
     <!-- Visual: two conflicting skill cards -->
     <rect x="20" y="42" width="150" height="40" rx="6" fill="#10b981" fill-opacity="0.08" stroke="#10b981" stroke-width="0.8"/>
-    <text x="95" y="58" text-anchor="middle" fill="#6ee7b7" font-size="9" font-weight="600">Rapid-prototyping Skill</text>
+    <text x="95" y="58" text-anchor="middle" fill="#6ee7b7" font-size="9" font-weight="600">Rapid-prototyping skill</text>
     <text x="95" y="72" text-anchor="middle" fill="#64748b" font-size="8">"Speed first, tech debt allowed"</text>
     <text x="185" y="62" text-anchor="middle" fill="#ef4444" font-size="16" font-weight="700">⚡</text>
     <rect x="200" y="42" width="150" height="40" rx="6" fill="#ef4444" fill-opacity="0.08" stroke="#ef4444" stroke-width="0.8"/>
-    <text x="275" y="58" text-anchor="middle" fill="#fca5a5" font-size="9" font-weight="600">Production-grade-code Skill</text>
+    <text x="275" y="58" text-anchor="middle" fill="#fca5a5" font-size="9" font-weight="600">Production-grade skill</text>
     <text x="275" y="72" text-anchor="middle" fill="#64748b" font-size="8">"Quality first, thorough tests"</text>
     <!-- Description -->
-    <text x="20" y="100" fill="#94a3b8" font-size="10">All Skills crammed into the same context</text>
+    <text x="20" y="100" fill="#94a3b8" font-size="10">All skills crammed into the same context</text>
     <text x="20" y="116" fill="#94a3b8" font-size="10">Contradictory instructions make model behavior unpredictable</text>
   </g>
 
@@ -106,8 +106,8 @@
       <text x="52" y="33" text-anchor="middle" fill="#6ee7b7" font-size="6">T4</text>
       <text x="78" y="22" fill="#64748b" font-size="8">...</text>
       <text x="110" y="22" fill="#10b981" font-size="9" font-weight="600">= 3 min ✓</text>
-      <text x="170" y="14" fill="#64748b" font-size="8">but a single Agent</text>
-      <text x="170" y="28" fill="#64748b" font-size="8">Can't run in parallel</text>
+      <text x="170" y="14" fill="#64748b" font-size="8">but a single agent</text>
+      <text x="170" y="28" fill="#64748b" font-size="8">can't run in parallel</text>
     </g>
     <text x="20" y="120" fill="#94a3b8" font-size="10">The ReAct loop is sequential — one thing at a time</text>
   </g>

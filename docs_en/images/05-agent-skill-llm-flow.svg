@@ -64,7 +64,7 @@
 
   <!-- Title -->
   <text x="480" y="34" text-anchor="middle" fill="#e2e8f0" font-size="19" font-weight="700" letter-spacing="1">Agent ↔ Skill ↔ LLM sequence (progressive disclosure)</text>
-  <text x="480" y="54" text-anchor="middle" fill="#64748b" font-size="11">Agent provides Skill summaries → LLM requests full content on demand → expand step by step rather than load everything at once</text>
+  <text x="480" y="54" text-anchor="middle" fill="#64748b" font-size="11">Agent provides skill summaries → LLM requests full content on demand → expand step by step instead of loading everything at once</text>
 
   <!-- ===== Participant Headers ===== -->
   <!-- User -->
@@ -99,7 +99,7 @@
   <g filter="url(#cardShadow)" transform="translate(820, 68)">
     <rect width="110" height="38" rx="8" fill="#0a1528" stroke="#3b82f6" stroke-width="1.5"/>
     <rect width="110" height="3" rx="1.5" fill="url(#toolGrad)"/>
-    <text x="55" y="25" text-anchor="middle" fill="#60a5fa" font-size="11" font-weight="700">🔧 MCP tool</text>
+    <text x="55" y="25" text-anchor="middle" fill="#60a5fa" font-size="11" font-weight="700">🔧 MCP tools</text>
   </g>
 
   <!-- ===== Lifelines ===== -->
@@ -126,10 +126,10 @@
     <text x="377" y="12" text-anchor="middle" fill="#fbbf24" font-size="9" font-weight="600">② Task + Skill summaries</text>
     <line x1="286" y1="22" x2="470" y2="22" stroke="#f59e0b" stroke-width="1.5" marker-end="url(#arrowAmber)"/>
     <!-- Note showing what's sent -->
-    <rect x="295" y="32" width="220" height="48" rx="5" fill="#1e293b" stroke="#f59e0b" stroke-width="0.5"/>
-    <text x="305" y="46" fill="#fbbf24" font-size="8" font-weight="600">Skill summaries injected into context:</text>
-    <text x="305" y="58" fill="#94a3b8" font-size="7.5">• go-coding-standard: "Go coding spec, with error-handling patterns"</text>
-    <text x="305" y="70" fill="#94a3b8" font-size="7.5">• security-review: "Security review checklist, with injection defenses"</text>
+    <rect x="295" y="32" width="320" height="54" rx="5" fill="#1e293b" stroke="#f59e0b" stroke-width="0.5"/>
+    <text x="305" y="45" fill="#fbbf24" font-size="8" font-weight="600">Skill summaries injected into context:</text>
+    <text x="305" y="57" fill="#94a3b8" font-size="7.5">• go-coding-standard: "Go style &amp; error-handling patterns"</text>
+    <text x="305" y="69" fill="#94a3b8" font-size="7.5">• security-review: "Security checklist &amp; injection defenses"</text>
     <text x="305" y="81" fill="#64748b" font-size="7">(name + one-liner only, no full instructions)</text>
   </g>
 
@@ -137,12 +137,12 @@
   <g transform="translate(0, 260)">
     <!-- LLM activation (thinking) -->
     <rect x="474" y="0" width="12" height="56" rx="2" fill="#8b5cf6" fill-opacity="0.3" stroke="#8b5cf6" stroke-width="0.8"/>
-    <rect x="495" y="2" width="200" height="24" rx="4" fill="#1e293b" stroke="#8b5cf6" stroke-width="0.5"/>
-    <text x="505" y="14" fill="#a78bfa" font-size="8" font-style="italic">Reasoning: task involves Go + error handling</text>
+    <rect x="495" y="2" width="230" height="28" rx="4" fill="#1e293b" stroke="#8b5cf6" stroke-width="0.5"/>
+    <text x="505" y="13" fill="#a78bfa" font-size="8" font-style="italic">Reasoning: task involves Go + error handling</text>
     <text x="505" y="24" fill="#a78bfa" font-size="8" font-style="italic">→ needs full go-coding-standard content</text>
     <!-- Arrow: LLM → Agent (request full skill) -->
-    <rect x="320" y="32" width="140" height="14" rx="3" fill="#8b5cf6" fill-opacity="0.1"/>
-    <text x="390" y="42" text-anchor="middle" fill="#a78bfa" font-size="8" font-weight="600">③ Request to load go-coding-standard</text>
+    <rect x="300" y="34" width="180" height="14" rx="3" fill="#8b5cf6" fill-opacity="0.1"/>
+    <text x="390" y="44" text-anchor="middle" fill="#a78bfa" font-size="8" font-weight="600">③ Request to load go-coding-standard</text>
     <line x1="474" y1="50" x2="290" y2="50" stroke="#8b5cf6" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#arrowPurpleBack)"/>
   </g>
 
@@ -159,7 +159,7 @@
   <!-- ===== Step 5: Skill Store returns full content ===== -->
   <g transform="translate(0, 365)">
     <!-- Skill Store → Agent -->
-    <rect x="345" y="0" width="270" height="14" rx="3" fill="#10b981" fill-opacity="0.08"/>
+    <rect x="315" y="0" width="330" height="14" rx="3" fill="#10b981" fill-opacity="0.08"/>
     <text x="480" y="11" text-anchor="middle" fill="#34d399" font-size="8" font-weight="600">⑤ Return instruction body (resources &amp; scripts read on demand)</text>
     <line x1="675" y1="20" x2="290" y2="20" stroke="#10b981" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#arrowGreenBack)"/>
   </g>
@@ -168,8 +168,8 @@
   <g transform="translate(0, 395)">
     <!-- Agent → LLM -->
     <rect x="274" y="0" width="12" height="24" rx="2" fill="#f59e0b" fill-opacity="0.25" stroke="#f59e0b" stroke-width="0.6"/>
-    <rect x="305" y="0" width="150" height="14" rx="3" fill="#f59e0b" fill-opacity="0.08"/>
-    <text x="380" y="11" text-anchor="middle" fill="#fbbf24" font-size="8" font-weight="600">⑥ Inject full Skill into context</text>
+    <rect x="295" y="0" width="170" height="14" rx="3" fill="#f59e0b" fill-opacity="0.08"/>
+    <text x="380" y="11" text-anchor="middle" fill="#fbbf24" font-size="8" font-weight="600">⑥ Inject full skill into context</text>
     <line x1="286" y1="20" x2="470" y2="20" stroke="#f59e0b" stroke-width="1.5" marker-end="url(#arrowAmber)"/>
     <!-- Highlight box -->
     <rect x="295" y="28" width="240" height="30" rx="5" fill="#10b981" fill-opacity="0.06" stroke="#10b981" stroke-width="0.6"/>
@@ -181,8 +181,8 @@
   <g transform="translate(0, 445)">
     <!-- LLM activation (longer, generating) -->
     <rect x="474" y="0" width="12" height="46" rx="2" fill="#8b5cf6" fill-opacity="0.3" stroke="#8b5cf6" stroke-width="0.8"/>
-    <rect x="495" y="4" width="210" height="38" rx="5" fill="#1e293b" stroke="#8b5cf6" stroke-width="0.5"/>
-    <text x="505" y="17" fill="#a78bfa" font-size="8" font-weight="600">⑦ Generate code under the Skill's constraints</text>
+    <rect x="495" y="4" width="240" height="42" rx="5" fill="#1e293b" stroke="#8b5cf6" stroke-width="0.5"/>
+    <text x="505" y="17" fill="#a78bfa" font-size="8" font-weight="600">⑦ Generate code under the skill's constraints</text>
     <text x="505" y="29" fill="#94a3b8" font-size="7.5">Instruction: "must use the error-wrapping pattern"</text>
     <text x="505" y="40" fill="#94a3b8" font-size="7.5">→ fmt.Errorf("ctx: %w", err) probability↑</text>
   </g>
@@ -214,7 +214,7 @@
   <!-- ===== Step 11: Agent feeds result back to LLM ===== -->
   <g transform="translate(0, 605)">
     <rect x="274" y="0" width="12" height="24" rx="2" fill="#f59e0b" fill-opacity="0.25" stroke="#f59e0b" stroke-width="0.6"/>
-    <rect x="310" y="0" width="145" height="14" rx="3" fill="#f59e0b" fill-opacity="0.08"/>
+    <rect x="295" y="0" width="175" height="14" rx="3" fill="#f59e0b" fill-opacity="0.08"/>
     <text x="382" y="11" text-anchor="middle" fill="#fbbf24" font-size="8" font-weight="600">Feed the result back into context</text>
     <line x1="286" y1="20" x2="470" y2="20" stroke="#f59e0b" stroke-width="1.5" marker-end="url(#arrowAmber)"/>
   </g>
@@ -248,8 +248,8 @@
   <g transform="translate(30, 768)">
     <rect width="900" height="56" rx="8" fill="#10b981" fill-opacity="0.05" stroke="#10b981" stroke-width="0.8"/>
     <text x="450" y="16" text-anchor="middle" fill="#34d399" font-size="10" font-weight="600">The essence of progressive disclosure</text>
-    <text x="450" y="32" text-anchor="middle" fill="#94a3b8" font-size="9">Agent puts only Skill summaries (name + one-liner) in context → LLM picks what it needs → Agent loads full content</text>
-    <text x="450" y="46" text-anchor="middle" fill="#64748b" font-size="8">Hand over the "table of contents" first, then "open specific chapters" on demand — avoids stuffing the context window all at once, and each piece of information carries maximum weight</text>
+    <text x="450" y="32" text-anchor="middle" fill="#94a3b8" font-size="9">Agent puts only skill summaries (name + one-liner) in context → LLM picks what it needs → agent loads full content</text>
+    <text x="450" y="46" text-anchor="middle" fill="#64748b" font-size="8">Hand over the "table of contents" first, then open specific chapters on demand—keeping the window lean so every instruction carries weight</text>
   </g>
 
   <!-- ===== Legend ===== -->

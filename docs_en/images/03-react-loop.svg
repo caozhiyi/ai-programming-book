@@ -118,7 +118,7 @@
 
   <!-- Title -->
   <text x="450" y="52" text-anchor="middle" fill="#e2e8f0" font-size="22" font-weight="700" letter-spacing="1">ReAct loop: reasoning and action interleaved</text>
-  <text x="450" y="76" text-anchor="middle" fill="#64748b" font-size="13" letter-spacing="0.5">Reasoning + Acting — the core execution pattern of an Agent</text>
+  <text x="450" y="76" text-anchor="middle" fill="#64748b" font-size="13" letter-spacing="0.5">Reasoning + Acting — the core execution pattern of an agent</text>
 
   <!-- ==================== STEP 1: OBSERVE (Top) ==================== -->
   <g filter="url(#cardShadow)" transform="translate(310, 100)">
@@ -236,13 +236,13 @@
   <path d="M 490 340 Q 540 400, 540 540 Q 540 580, 500 600" fill="none" stroke="#ef4444" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrowRed)" opacity="0.8"/>
 
   <!-- Exit condition label - positioned clearly below Act card -->
-  <text x="558" y="490" fill="#ef4444" font-size="11" opacity="0.7" font-style="italic">Done?</text>
-  <text x="558" y="505" fill="#ef4444" font-size="11" opacity="0.7" font-style="italic">Or step cap reached?</text>
+  <text x="554" y="555" fill="#ef4444" font-size="11" opacity="0.8" font-style="italic">Done?</text>
+  <text x="554" y="570" fill="#ef4444" font-size="11" opacity="0.8" font-style="italic">Or step cap reached?</text>
 
   <!-- Exit card -->
-  <g filter="url(#cardShadow)" transform="translate(340, 610)">
-    <rect width="220" height="52" rx="12" fill="#1a0f0f" stroke="#ef4444" stroke-width="1.2" opacity="0.9"/>
-    <rect width="220" height="3" rx="1.5" fill="#ef4444" y="0"/>
+  <g filter="url(#cardShadow)" transform="translate(325, 610)">
+    <rect width="250" height="52" rx="12" fill="#1a0f0f" stroke="#ef4444" stroke-width="1.2" opacity="0.9"/>
+    <rect width="250" height="3" rx="1.5" fill="#ef4444" y="0"/>
     <!-- Icon: stop -->
     <g transform="translate(16, 14)">
       <rect x="0" y="0" width="24" height="24" rx="4" fill="none" stroke="#ef4444" stroke-width="1.8"/>
@@ -288,6 +288,6 @@
     <text x="278" y="26" fill="#94a3b8" font-size="11">Result</text>
     <line x1="340" y1="22" x2="370" y2="22" stroke="#ef4444" stroke-width="2" stroke-dasharray="4 3"/>
     <text x="378" y="26" fill="#94a3b8" font-size="11">Exit path</text>
-    <text x="620" y="26" fill="#475569" font-size="10" font-style="italic">At its core: a while-loop + a probabilistic predictor</text>
+    <text x="824" y="26" text-anchor="end" fill="#475569" font-size="10" font-style="italic">At its core: a while-loop + a probabilistic predictor</text>
   </g>
 </svg>

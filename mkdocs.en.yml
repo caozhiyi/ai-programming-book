@@ -86,12 +86,12 @@ markdown_extensions:
 nav:
   - Preface: index.md
 
-  - "Part I — How LLMs actually work":
+  - "Part I — How LLMs Actually Work":
     - "Overview": 00a.Part I — How LLMs actually work.md
     - "1. How Large Language Models Actually Work": 01.How Large Language Models Actually Work.md
     - "2. What Interaction with an LLM Really Is": 02.What Interaction with an LLM Really Is.md
 
-  - "Part II — From answering to acting":
+  - "Part II — From Answering to Acting":
     - "Overview": 00b.Part II — From answering to acting.md
     - "3. From Answering to Acting: How Agentic Systems Work": 03.From Answering to Acting How Agentic Systems Work.md
     - "4. Standardizing Tool Use: How MCP Works": 04.Standardizing Tool Use How MCP Works.md
@@ -99,7 +99,7 @@ nav:
     - "6. When One Agent Is Not Enough": 06.When One Agent Is Not Enough.md
     - "7. Agent Limits and Failure Modes": 07.Agent Limits and Failure Modes.md
 
-  - "Part III — Memory and context engineering":
+  - "Part III — Memory and Context Engineering":
     - "Overview": 00c.Part III — Memory and context engineering.md
     - "8. Building Memory for AI Systems": 08.Building Memory for AI Systems.md
     - "9. Token Economics and the Art of Context Engineering": 09.Token Economics and the Art of Context Engineering.md
@@ -107,7 +107,7 @@ nav:
 
   - "Part IV — Engineering and Organization":
     - "Overview": 00d.Part IV — Engineering and Organization.md
-    - "11. From Prompts to OpenSpec": 11.From Prompts to OpenSpec.md
+    - "11. Spec-Driven Development": 11.From Prompts to OpenSpec.md
     - "12. Security and Alignment": 12.Security and Alignment.md
     - "13. Rebuilding Judgment": 13.Rebuilding Judgment.md
     - "14. When AI Enters the Team": 14.When AI Enters the Team.md
@@ -115,7 +115,7 @@ nav:
 
   - Appendix:
     - "Essay Appendices":
-      - "Appendix I — It Is Not a Lesser Human: Notes on What LLMs Actually Are": appendix-llm-intelligence-blackbox.md
+      - "Appendix I — Not a Lesser Human: Notes on What LLMs Actually Are": appendix-llm-intelligence-blackbox.md
       - "Appendix II — Software Ate Only Half the World: From Rule-Based to Token-Based": appendix-software-second-half.md
       - "Appendix III — From API Gateway to AI Gateway: When Infrastructure Is Stretched by Tokens": appendix-ai-gateway-as-infra.md
       - "Appendix IV — The Repriced Engineer: The Second Half of Software Engineering": appendix-engineer-repricing.md

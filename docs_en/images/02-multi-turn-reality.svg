@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 380" font-family="'SF Pro Display', 'PingFang SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 415" font-family="'SF Pro Display', 'PingFang SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
   <defs>
     <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" style="stop-color:#0f172a"/>
@@ -12,7 +12,7 @@
     </marker>
   </defs>
 
-  <rect width="780" height="380" rx="12" fill="url(#bgGrad)"/>
+  <rect width="780" height="415" rx="12" fill="url(#bgGrad)"/>
 
   <text x="390" y="26" text-anchor="middle" fill="#94a3b8" font-size="12" font-weight="600">The truth of multi-turn dialogue: every turn resends the full history to the model</text>
 
@@ -26,7 +26,7 @@
     <text x="16" y="70" fill="#3b82f6" font-size="9">User①: Refactor the auth module</text>
     <rect x="10" y="82" width="210" height="20" rx="4" fill="#10b981" fill-opacity="0.08" stroke="#10b981" stroke-width="0.6" stroke-dasharray="3 2"/>
     <text x="16" y="96" fill="#10b981" font-size="9">→ generates a reply</text>
-    <text x="115" y="120" text-anchor="middle" fill="#475569" font-size="9">~700 Token</text>
+    <text x="115" y="122" text-anchor="middle" fill="#475569" font-size="9">~700 tokens</text>
   </g>
 
   <!-- Arrow -->
@@ -36,15 +36,15 @@
   <g filter="url(#cardShadow)" transform="translate(280, 42)">
     <rect width="230" height="130" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1"/>
     <text x="115" y="20" text-anchor="middle" fill="#64748b" font-size="10" font-weight="600">Turn 2 — the model receives:</text>
-    <rect x="10" y="30" width="210" height="20" rx="4" fill="#8b5cf6" fill-opacity="0.08" stroke="#8b5cf6" stroke-width="0.6"/>
-    <text x="16" y="44" fill="#8b5cf6" font-size="9">System: You are a Go engineer...</text>
-    <rect x="10" y="56" width="210" height="20" rx="4" fill="#3b82f6" fill-opacity="0.06" stroke="#334155" stroke-width="0.5"/>
-    <text x="16" y="70" fill="#64748b" font-size="9">User①: Refactor the auth module</text>
-    <rect x="10" y="78" width="210" height="14" rx="3" fill="#10b981" fill-opacity="0.04" stroke="#334155" stroke-width="0.5"/>
-    <text x="16" y="89" fill="#64748b" font-size="8">AI①: OK, let me look at the structure...</text>
-    <rect x="10" y="96" width="210" height="20" rx="4" fill="#3b82f6" fill-opacity="0.08" stroke="#3b82f6" stroke-width="0.6"/>
-    <text x="16" y="110" fill="#3b82f6" font-size="9">User②: Make it async</text>
-    <text x="115" y="120" text-anchor="middle" fill="#475569" font-size="9">~1500 Token</text>
+    <rect x="10" y="26" width="210" height="18" rx="4" fill="#8b5cf6" fill-opacity="0.08" stroke="#8b5cf6" stroke-width="0.6"/>
+    <text x="16" y="38" fill="#8b5cf6" font-size="9">System: You are a Go engineer...</text>
+    <rect x="10" y="48" width="210" height="18" rx="4" fill="#3b82f6" fill-opacity="0.06" stroke="#334155" stroke-width="0.5"/>
+    <text x="16" y="60" fill="#64748b" font-size="9">User①: Refactor the auth module</text>
+    <rect x="10" y="70" width="210" height="15" rx="3" fill="#10b981" fill-opacity="0.04" stroke="#334155" stroke-width="0.5"/>
+    <text x="16" y="81" fill="#64748b" font-size="8">AI①: OK, let me look at the structure...</text>
+    <rect x="10" y="89" width="210" height="18" rx="4" fill="#3b82f6" fill-opacity="0.08" stroke="#3b82f6" stroke-width="0.6"/>
+    <text x="16" y="101" fill="#3b82f6" font-size="9">User②: Make it async</text>
+    <text x="115" y="122" text-anchor="middle" fill="#475569" font-size="9">~1,500 tokens</text>
   </g>
 
   <!-- Arrow -->
@@ -58,9 +58,9 @@
     <text x="16" y="44" fill="#8b5cf6" font-size="9">System: You are a Go engineer...</text>
     <rect x="10" y="56" width="210" height="30" rx="4" fill="#334155" fill-opacity="0.3" stroke="#334155" stroke-width="0.5" stroke-dasharray="3 2"/>
     <text x="115" y="75" text-anchor="middle" fill="#475569" font-size="8">Full history of the first 9 turns (all resent)</text>
-    <rect x="10" y="92" width="210" height="20" rx="4" fill="#3b82f6" fill-opacity="0.08" stroke="#3b82f6" stroke-width="0.6"/>
-    <text x="16" y="106" fill="#3b82f6" font-size="9">User⑩: Add error-retry logic</text>
-    <text x="115" y="120" text-anchor="middle" fill="#f59e0b" font-size="9" font-weight="600">~18000 Token</text>
+    <rect x="10" y="90" width="210" height="18" rx="4" fill="#3b82f6" fill-opacity="0.08" stroke="#3b82f6" stroke-width="0.6"/>
+    <text x="16" y="102" fill="#3b82f6" font-size="9">User⑩: Add error-retry logic</text>
+    <text x="115" y="122" text-anchor="middle" fill="#f59e0b" font-size="9" font-weight="600">~18,000 tokens</text>
   </g>
 
   <!-- Cost growth bar -->
@@ -79,23 +79,25 @@
       <text x="160" y="38" text-anchor="middle" fill="#64748b" font-size="7">...</text>
       <rect x="300" width="20" rx="3" fill="#f59e0b" fill-opacity="0.6" y="-26" height="50"/>
       <text x="310" y="38" text-anchor="middle" fill="#64748b" font-size="7">10</text>
-      <rect x="500" width="20" rx="3" fill="#ef4444" fill-opacity="0.6" y="-36" height="60"/>
-      <text x="510" y="38" text-anchor="middle" fill="#64748b" font-size="7">50</text>
-      <text x="560" y="0" fill="#ef4444" font-size="9">← 50-turn total ≈ 1,200× turn 1</text>
+      <rect x="460" width="20" rx="3" fill="#ef4444" fill-opacity="0.6" y="-36" height="60"/>
+      <text x="470" y="38" text-anchor="middle" fill="#64748b" font-size="7">50</text>
+      <text x="490" y="0" fill="#ef4444" font-size="9">← 50-turn total ≈ 1,200× turn 1</text>
     </g>
   </g>
 
   <!-- Key insight -->
   <g transform="translate(20, 265)">
-    <rect width="740" height="44" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="0.8" opacity="0.8"/>
+    <rect width="740" height="60" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="0.8" opacity="0.8"/>
     <text x="370" y="18" text-anchor="middle" fill="#fbbf24" font-size="10" font-weight="600">Core insight</text>
-    <text x="370" y="34" text-anchor="middle" fill="#94a3b8" font-size="10">The model has no "memory of the previous turn" — it "remembers" only because past messages are still in the window; once they're pushed out, they're gone</text>
+    <text x="370" y="35" text-anchor="middle" fill="#94a3b8" font-size="10">The model has no built-in memory of prior turns—it only "remembers" what's still in the window.</text>
+    <text x="370" y="50" text-anchor="middle" fill="#94a3b8" font-size="10">Once older messages are truncated out of the context window, they're completely gone.</text>
   </g>
 
   <!-- Bottom: HTTP analogy -->
-  <g transform="translate(20, 322)">
-    <rect width="740" height="44" rx="8" fill="#1e293b" opacity="0.5"/>
-    <text x="370" y="18" text-anchor="middle" fill="#64748b" font-size="10">Engineering analogy: stateless HTTP — each request is independent; "sessions" are emulated by the client carrying the full cookie every time</text>
-    <text x="370" y="34" text-anchor="middle" fill="#475569" font-size="9" font-style="italic">Multi-turn "memory" is the same trick: not that the model remembered anything, but that the client carries the full history along on every call</text>
+  <g transform="translate(20, 336)">
+    <rect width="740" height="64" rx="8" fill="#1e293b" opacity="0.5"/>
+    <text x="370" y="19" text-anchor="middle" fill="#64748b" font-size="10">Engineering analogy: stateless HTTP—each request is independent; "sessions" work because</text>
+    <text x="370" y="34" text-anchor="middle" fill="#64748b" font-size="10">the client resends the session cookie on every call.</text>
+    <text x="370" y="52" text-anchor="middle" fill="#475569" font-size="9" font-style="italic">Multi-turn "memory" is the same trick: the model remembers nothing—the client resends the full history every turn.</text>
   </g>
 </svg>

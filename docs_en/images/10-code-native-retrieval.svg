@@ -109,11 +109,11 @@
   <text x="603" y="199" text-anchor="middle" fill="#34d399" font-size="8">Verified</text>
 
   <!-- Output: Grounded Answer -->
-  <g transform="translate(626, 174)">
-    <rect width="124" height="66" rx="8" fill="url(#outGrad)" opacity="0.9"/>
-    <text x="62" y="24" text-anchor="middle" fill="#fff" font-size="11" font-weight="600">✅ Grounded Answer</text>
-    <text x="62" y="42" text-anchor="middle" fill="#e2e8f0" font-size="8.5">Backed by live code</text>
-    <text x="62" y="54" text-anchor="middle" fill="#d1fae5" font-size="8">Exact files &amp; lines</text>
+  <g transform="translate(622, 174)">
+    <rect width="128" height="66" rx="8" fill="url(#outGrad)" opacity="0.9"/>
+    <text x="64" y="24" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="600">✅ Grounded Answer</text>
+    <text x="64" y="42" text-anchor="middle" fill="#e2e8f0" font-size="8.5">Backed by live code</text>
+    <text x="64" y="54" text-anchor="middle" fill="#d1fae5" font-size="8">Exact files &amp; lines</text>
   </g>
 
   <!-- Bottom note -->
@@ -121,7 +121,7 @@
     <rect width="700" height="92" rx="10" fill="#1e293b" opacity="0.55"/>
     <text x="20" y="22" fill="#f59e0b" font-size="11" font-weight="600">💡 Key Insight</text>
     <text x="20" y="42" fill="#94a3b8" font-size="9.5">Code is a tightly linked symbol &amp; call graph, not loose prose; static chunking + vector search drops callers and types.</text>
-    <text x="20" y="60" fill="#94a3b8" font-size="9.5">Code-native search replaces passive one-shot recall with active probing: the model inspects live files and verifies in a loop.</text>
+    <text x="20" y="60" fill="#94a3b8" font-size="9.5">Code-native search replaces one-shot recall with active probing: the model inspects live files and verifies in a loop.</text>
     <text x="20" y="78" fill="#64748b" font-size="9">Rule of thumb: use RAG for large unstructured docs/specs; prefer code-native agentic search for evolving codebases.</text>
   </g>
 </svg>

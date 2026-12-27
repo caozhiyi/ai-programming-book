@@ -33,7 +33,7 @@
     <g transform="translate(0, 140)">
       <!-- Start zone -->
       <rect x="0" width="130" height="22" rx="4" fill="#8b5cf6" fill-opacity="0.1" stroke="#8b5cf6" stroke-width="0.6"/>
-      <text x="65" y="15" text-anchor="middle" fill="#a78bfa" font-size="9" font-weight="600">Start — System Prompt</text>
+      <text x="65" y="15" text-anchor="middle" fill="#a78bfa" font-size="9" font-weight="600">Start — system prompt</text>
 
       <!-- Middle zone -->
       <rect x="150" width="280" height="22" rx="4" fill="#ef4444" fill-opacity="0.08" stroke="#ef4444" stroke-width="0.6"/>

@@ -140,7 +140,7 @@
       <text x="32" y="14" text-anchor="middle" fill="#a78bfa" font-size="8">list_dir</text>
     </g>
     <text x="14" y="84" fill="#64748b" font-size="9">📁 Resources: project file tree</text>
-    <text x="14" y="98" fill="#64748b" font-size="9">📝 Prompts: tidy-up-directory template</text>
+    <text x="14" y="98" fill="#64748b" font-size="9">📝 Prompts: cleanup-directory template</text>
   </g>
 
   <!-- Server 2: Code Search -->
@@ -207,7 +207,7 @@
       <text x="20" y="10" fill="#10b981" font-size="10" font-weight="600">Prompts</text>
       <text x="72" y="10" fill="#64748b" font-size="9">User picks</text>
     </g>
-    <text x="12" y="108" fill="#475569" font-size="8" font-style="italic">Each enters the context by a different path</text>
+    <text x="12" y="108" fill="#475569" font-size="8" font-style="italic">Each enters context differently</text>
   </g>
 
   <!-- ==================== LEFT SIDE: vs Function Calling ==================== -->
@@ -217,7 +217,7 @@
     <line x1="12" y1="28" x2="168" y2="28" stroke="#334155" stroke-width="0.8"/>
     <text x="12" y="44" fill="#f59e0b" font-size="9" font-weight="600">Function Calling</text>
     <text x="12" y="56" fill="#64748b" font-size="9">The model's "mouth" — intent</text>
-    <text x="12" y="68" fill="#64748b" font-size="9">Tightly coupled glue / static config</text>
+    <text x="12" y="68" fill="#64748b" font-size="9">Tightly coupled / static config</text>
     <line x1="12" y1="76" x2="168" y2="76" stroke="#334155" stroke-width="0.5"/>
     <text x="12" y="88" fill="#3b82f6" font-size="9" font-weight="600">MCP</text>
     <text x="12" y="100" fill="#64748b" font-size="9">The "nervous system" — routing</text>
@@ -228,20 +228,20 @@
   <g transform="translate(40, 545)">
     <rect width="820" height="56" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1" opacity="0.6"/>
     <text x="410" y="16" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="600">End-to-end call flow</text>
-    <g transform="translate(10, 26)">
+    <g transform="translate(14, 26)">
       <text x="0" y="12" fill="#8b5cf6" font-size="9">Server exposes tools</text>
-      <text x="94" y="12" fill="#475569" font-size="10">→</text>
-      <text x="108" y="12" fill="#3b82f6" font-size="9">Client fetches list</text>
-      <text x="194" y="12" fill="#475569" font-size="10">→</text>
-      <text x="208" y="12" fill="#f59e0b" font-size="9">Inject into context</text>
-      <text x="294" y="12" fill="#475569" font-size="10">→</text>
-      <text x="308" y="12" fill="#f59e0b" font-size="9">Agent calls tool</text>
-      <text x="384" y="12" fill="#475569" font-size="10">→</text>
-      <text x="398" y="12" fill="#3b82f6" font-size="9">Client routes</text>
-      <text x="460" y="12" fill="#475569" font-size="10">→</text>
-      <text x="474" y="12" fill="#8b5cf6" font-size="9">Server executes</text>
-      <text x="548" y="12" fill="#475569" font-size="10">→</text>
-      <text x="562" y="12" fill="#10b981" font-size="9">Result back to context</text>
+      <text x="108" y="12" fill="#475569" font-size="10">→</text>
+      <text x="124" y="12" fill="#3b82f6" font-size="9">Client fetches list</text>
+      <text x="226" y="12" fill="#475569" font-size="10">→</text>
+      <text x="242" y="12" fill="#f59e0b" font-size="9">Inject into context</text>
+      <text x="344" y="12" fill="#475569" font-size="10">→</text>
+      <text x="360" y="12" fill="#f59e0b" font-size="9">Agent calls tool</text>
+      <text x="448" y="12" fill="#475569" font-size="10">→</text>
+      <text x="464" y="12" fill="#3b82f6" font-size="9">Client routes</text>
+      <text x="538" y="12" fill="#475569" font-size="10">→</text>
+      <text x="554" y="12" fill="#8b5cf6" font-size="9">Server executes</text>
+      <text x="640" y="12" fill="#475569" font-size="10">→</text>
+      <text x="656" y="12" fill="#10b981" font-size="9">Result back to context</text>
     </g>
   </g>
 </svg>

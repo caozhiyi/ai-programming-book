@@ -4,7 +4,7 @@
 
 # First Principles of AI Coding
 
-**Not a guide to any specific AI coding tool — a systems architect's derivation of AI coding, from LLM mechanics to team & org engineering**
+**A systems architect's first-principles guide to AI coding—from LLM mechanics and agent failure modes to token economics, code review, and team engineering**
 
 <p>
   <a href="https://caozhiyi.cc/ai-programming-book/en/"><img src="https://img.shields.io/badge/Read_Online_(EN)-mkdocs-2196F3?style=for-the-badge" alt="Read Online"></a>
@@ -24,31 +24,31 @@
 
 ## Why This Book Exists
 
-If you already use AI coding tools or coding agents on real codebases, you have likely run into the same structural frustrations:
+If you already use AI coding tools or agents on real codebases, you've probably hit the same recurring walls:
 
-- The AI delivers clean, compiling code with a confident explanation — and **it silently breaks on an edge case in production**;
-- You ask it to fix a bug; it locks onto its first wrong hypothesis and **keeps digging deeper into the wrong file on every retry**;
-- Every engineer on the team feels faster individually, yet **quarterly team delivery barely moves**;
-- Context windows, RAG, MCP, Skills, multi-agent frameworks, Specs — new abstractions appear every month, and **tool tutorials age out almost immediately**.
+- The model returns clean, compiling code with a confident explanation, **and it silently breaks an edge case in production.**
+- You ask it to fix a bug; it locks onto its first wrong hypothesis and **keeps digging deeper into the wrong file on every retry.**
+- Every engineer on the team feels faster individually, yet **quarterly team delivery barely moves.**
+- Context windows, RAG, MCP, skills, multi-agent frameworks, specs—new abstractions ship every month, and **tool-specific tutorials go stale almost immediately.**
 
-This book is not a guide to configuring any specific IDE or copying prompts. It takes a slower-aging path: **starting from the physical mechanics of LLMs and deriving the architecture, failure modes, economics, verification layers, and organizational shifts of AI coding systems.**
+Instead of walking through IDE settings or prompt recipes, this book takes a slower-aging path: **starting from how LLMs actually execute and deriving the architecture, failure modes, token economics, verification layers, and team practices of AI coding systems.**
 
 | Typical tutorials teach | This book derives |
 |---|---|
-| How to tweak prompts & context windows | Why context windows are a physical constraint of $O(n^2)$ attention and stateless multi-turn calls — and why Prompt Caching forces a specific layout |
-| How to wire up MCP & multi-agent flows | Why multi-step agents fail multiplicatively, and how external deterministic feedback & reversibility boundaries cap the blast radius |
-| How to build a vector RAG pipeline | Why classic RAG breaks on codebases, and how retrieval decisions are moving from the system side to the model side |
-| How to generate more code faster | How to **rebuild code review under Goodhart's Law, align a team of agents, and stop hundreds of Skills from silently rotting** |
+| How to tweak prompts & context windows | Why context windows reflect $O(N^2)$ prefill attention and stateless multi-turn calls, and why Prompt Caching forces a specific layout |
+| How to wire up MCP & multi-agent flows | Why multi-step agents fail multiplicatively, and how deterministic external checks and reversibility boundaries cap the blast radius |
+| How to build a vector RAG pipeline | Why classic vector RAG breaks on codebases, and how retrieval control is moving from the system side to the model side |
+| How to generate more code faster | How to **rebuild code verification under Goodhart's Law, align a team of agents, and stop hundreds of skills from silently rotting** |
 
 ---
 
 ## Selected Core Theses
 
-- **Smart in one step, brittle in twenty is a math problem**: 95% per-step reliability drops to 36% over 20 steps. You don't break the error chain by asking the model to "reflect again" — you break it with deterministic external checks (compilers, type systems, tests). *(Ch. 7)*
-- **Don't just review what the agent gave you — review what it left out**: An agent's entire universe is its context window. It has no awareness of implicit coupling outside it; stronger models produce more persuasive plans that make blind spots harder to notice. *(Ch. 7)*
-- **Prompt Caching and attention mechanics converge on the exact same layout**: Caching demands a token-identical prefix; attention favors constraints at the start and instructions at the end. Economics and model mechanics dictate the same context structure. *(Ch. 9)*
-- **Test trustworthiness matters far more than coverage**: Agents tend to assert current buggy behavior, over-mock, and test only happy paths. Once a gate becomes the optimization target (Goodhart's Law), your defense layer is in a permanent race. *(Ch. 13)*
-- **Individual velocity ≠ team velocity**: Individual fluency relies on tacit mental models; team leverage requires translating that tacit knowledge into explicit Git artifacts — and giving stale Skills and Specs a clean retirement path. *(Ch. 14–15)*
+- **Smart in one step, brittle in twenty is a math problem**: 95% per-step reliability drops to 36% over 20 steps. Asking the model to "reflect again" won't break the error chain; deterministic external checks (compilers, type systems, tests) will. *(Ch. 7)*
+- **Review what the agent left out, not just what it wrote**: An agent's entire universe is its context window. It has no awareness of implicit coupling outside it, and stronger models write more persuasive plans that make blind spots harder to catch. *(Ch. 7)*
+- **Prompt Caching and attention mechanics converge on the same layout**: Caching demands a token-identical prefix; attention favors constraints at the top and task instructions at the end. Billing economics and model mechanics dictate the exact same context structure. *(Ch. 9)*
+- **Test trustworthiness matters far more than coverage**: Agents tend to assert existing buggy behavior, over-mock, and test only happy paths. Once a gate becomes the optimization target (Goodhart's Law), your verification layer enters a permanent arms race. *(Ch. 13)*
+- **Individual velocity ≠ team velocity**: Individual fluency relies on tacit mental models; team leverage requires codifying that knowledge into versioned Git artifacts—and giving stale skills and specs a clean retirement path. *(Ch. 14–15)*
 
 ---
 
@@ -81,7 +81,7 @@ Organized into **4 parts and 15 chapters** along a strictly progressive chain �
 ### Part I — How Large Language Models Actually Work
 > [Part I Guide](docs_en/00a.Part%20I%20%E2%80%94%20How%20LLMs%20actually%20work.md) · Without understanding the engine, higher-level architecture floats in thin air.
 
-- **Chapter 1** — [How Large Language Models Actually Work](docs_en/01.How%20Large%20Language%20Models%20Actually%20Work.md) — tokenization, attention, autoregressive generation, sampling, and the shape of LLM capability
+- **Chapter 1** — [How Large Language Models Actually Work](docs_en/01.How%20Large%20Language%20Models%20Actually%20Work.md) — tokenization, attention, autoregressive generation, sampling, and where LLMs excel or fail
 - **Chapter 2** — [What Interaction with an LLM Really Is](docs_en/02.What%20Interaction%20with%20an%20LLM%20Really%20Is.md) — stateless multi-turn $N^2$ costs, "lost in the middle", and why the Chat paradigm won
 
 ### Part II — From Answering to Acting
@@ -103,16 +103,16 @@ Organized into **4 parts and 15 chapters** along a strictly progressive chain �
 ### Part IV — Engineering and Organization
 > [Part IV Guide](docs_en/00d.Part%20IV%20%E2%80%94%20Engineering%20and%20Organization.md) · Turning individual AI coding fluency into durable engineering, team, and organizational capability.
 
-- **Chapter 11** — [From Prompts to OpenSpec: When Requirements Become Engineering Artifacts](docs_en/11.From%20Prompts%20to%20OpenSpec.md) — separating global rules, change specs, and living module specs in Git
-- **Chapter 12** — [Security and Alignment: The Trust Boundary of AI Systems](docs_en/12.Security%20and%20Alignment.md) — four-layer defense across identity, tool risk, data classification, and sandbox egress
-- **Chapter 13** — [Rebuilding Judgment: How AI-Written Code Should Be Reviewed](docs_en/13.Rebuilding%20Judgment.md) ★ — cost divergence between production and judgment, five-layer runtime gates, mutation testing, and Goodhart's Law
+- **Chapter 11** — [Spec-Driven Development: When Requirements Become Engineering Artifacts](docs_en/11.From%20Prompts%20to%20OpenSpec.md) — separating global rules, change specs, and living module specs in Git
+- **Chapter 12** — [Security and Alignment: Trust Boundaries in AI Systems](docs_en/12.Security%20and%20Alignment.md) — four-layer defense across identity, tool risk, data classification, and sandbox egress
+- **Chapter 13** — [Rebuilding Judgment: How AI-Written Code Should Be Reviewed](docs_en/13.Rebuilding%20Judgment.md) ★ — cost divergence between code generation and verification, five-layer runtime gates, mutation testing, and Goodhart's Law
 - **Chapter 14** — [When AI Enters the Team: Reordering Coordination](docs_en/14.When%20AI%20Enters%20the%20Team.md) ★ — individual vs. team loops, Conway's Law compressed to weeks, and aligning a fleet of agents
-- **Chapter 15** — [When AI Enters the Organization: From Tool to Capability Foundation](docs_en/15.When%20AI%20Enters%20the%20Organization.md) ★ — silent asset rot, paired metrics, middle-management compression, and learning organizations
+- **Chapter 15** — [When AI Enters the Organization: From Tooling to Organizational Capability](docs_en/15.When%20AI%20Enters%20the%20Organization.md) ★ — silent asset rot, paired metrics, middle-management compression, and learning organizations
 
 ### Appendices
 
 **Essay Appendices** (extending the thesis across intelligence, industry, infrastructure, and engineering careers)
-- **Appendix I** — [It Is Not a Lesser Human: Notes on What LLMs Actually Are](docs_en/appendix-llm-intelligence-blackbox.md)
+- **Appendix I** — [Not a Lesser Human: Notes on What LLMs Actually Are](docs_en/appendix-llm-intelligence-blackbox.md)
 - **Appendix II** — [Software Ate Only Half the World: From Rule-Based to Token-Based](docs_en/appendix-software-second-half.md)
 - **Appendix III** — [From API Gateway to AI Gateway: When Infrastructure Is Stretched by Tokens](docs_en/appendix-ai-gateway-as-infra.md)
 - **Appendix IV** — [The Repriced Engineer: The Second Half of Software Engineering](docs_en/appendix-engineer-repricing.md)

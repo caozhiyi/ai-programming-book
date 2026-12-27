@@ -1,6 +1,6 @@
 ---
-seo_title: "Quick Reference: Core Frameworks of AI Programming"
-description: "A desk reference covering all 4 parts and 15 chapters: LLM constraints, tool/MCP/Skill choices, autonomy tiers, memory, context economics, specs, trust boundaries, judgment gates, and org governance."
+seo_title: "Quick Reference: Core Frameworks of AI Coding"
+description: "A desk reference covering all 4 parts and 15 chapters: LLM constraints, tool/MCP/skill choices, autonomy tiers, memory, context economics, specs, trust boundaries, verification gates, and org governance."
 ---
 
 # Appendix A — Quick Reference
@@ -13,7 +13,7 @@ This appendix distills the core engineering judgment frameworks across all four 
 
 | Constraint | Underlying Mechanism | Practical Consequence |
 |---|---|---|
-| **Probabilistic next-token prediction** | Autoregressive sampling (`P(next \| prev)`) | Never assume determinism; even `temperature=0` varies under Continuous Batching / MoE routing |
+| **Probabilistic next-token prediction** | Autoregressive sampling (<code>P(next &#124; prev)</code>) | Never assume determinism; even `temperature=0` varies under Continuous Batching / MoE routing |
 | **Causal attention & KV Cache** | Prefill attention scales as O(n²) (TTFT); Decode reads KV Cache at O(n) and is memory-bandwidth bound (TPOT) | Reading is cheap and parallel; generating output tokens is serial and expensive; KV Cache is the physical basis of Prompt Caching |
 | **Stateless multi-turn calls** | Full history is re-sent every turn | Without caching, N-turn input grows quadratically; progress belongs in code/files, not inside chat history |
 | **Attention dilution & Context Rot** | Effective recall degrades as context grows and distractors pile up | Keep constraints up front, instructions at the end, and prune irrelevant tool output aggressively |
@@ -37,11 +37,11 @@ This appendix distills the core engineering judgment frameworks across all four 
 | Signal | Use Multi-Agent? | Engineering Note |
 |---|:---:|---|
 | Independent subtasks (parallel tests, isolated modules) | Yes | Isolate parallel writers with `git worktree` or separate sandboxes |
-| Clean context boundary needed (e.g., author vs. reviewer, heavy exploration) | Yes | Subagents are currently the cleanest way to isolate Skill/tool bloat |
+| Clean context boundary needed (e.g., author vs. reviewer, heavy exploration) | Yes | Subagents are currently the cleanest way to isolate skill/tool bloat |
 | Single tightly coupled refactor or small bug fix | No | Coordination and lossy handoff overhead outweigh gains |
 | Weak observability / no deterministic tests | No | Multi-agent amplifies single-agent failure modes |
 
-**Rule of thumb:** *if you are unsure whether you need multi-agent, start with a single agent and clean context resets.*
+**Rule of thumb:** *if you're unsure whether you need multi-agent, start with a single agent and clean context resets.*
 
 ### 3. Agent Autonomy Boundaries by Reversibility (Chapter 7)
 
@@ -69,7 +69,7 @@ This appendix distills the core engineering judgment frameworks across all four 
 |---|---|---|
 | **System prompt + stable rules** | Front (prefix) | Keep byte-identical across turns to preserve Prompt Cache; never compress |
 | **Tool schemas** | Front (prefix) | Avoid mutating tool lists mid-session; use Tool Search / deferred loading for large catalogs |
-| **Conversation history & tool results** | Middle | Compress tool results aggressively; **watch the Compaction vs. Cache paradox** — mid-session history rewrites bust the prefix cache, so compact at high-water thresholds rather than every few turns |
+| **Conversation history & tool results** | Middle | Compress tool results aggressively; **watch the Compaction vs. Cache paradox**—mid-session history rewrites bust the prefix cache, so compact at high-water thresholds rather than every few turns |
 | **Current task instruction** | End | Highest recency attention; keep crisp and verifiable |
 
 **Prompt Caching breakeven checklist[1][2]:** (1) exact token-for-token prefix match; (2) prefix meets provider minimum length; (3) repeated hits before TTL expires to amortize cache-write premium.
@@ -114,19 +114,19 @@ Shift code verification away from tired human line-by-line reading and model sel
 |---|---|---|---|---|
 | **L1 — Static** | Compiler, type-checker, linter, SAST | Syntax errors, type mismatches, hallucinated calls, swallowed exceptions | Highest | Zero-marginal-cost foundation |
 | **L2 — Automated Tests** | Unit, integration, and regression suites | Runtime behavior and boundary conditions | High | PR blocking floor; full run, no skipping |
-| **L3 — Behavior Diff** | Contract tests, performance baselines, snapshot diffs | Unintended side effects ("fix A, quietly break B") | High | Covers unit-test blind spots |
+| **L3 — Behavior Diff** | Contract tests, performance baselines, snapshot diffs | Unintended side effects ("fix A, break B") | High | Covers unit-test blind spots |
 | **L4 — Canary Rollout & Fast Rollback** | Staged production traffic with rapid rollback | Real-world production regressions | Medium-High | Widen observation windows and sampling rates in the AI era |
-| **L5 — LLM-as-Judge + Human Review** | Semantic review of readability, style consistency, architecture | Architectural fit and unspoken invariants | Low | **Backstop and second opinion—never the primary gate** |
+| **L5 — LLM-as-Judge + Human Review** | Semantic review of readability, style consistency, architecture | Architectural fit and unspoken invariants | Low | **Safety net and second opinion—never the primary gate** |
 
 **Defending against lying tests and Goodhart's Law:**
-- Watch for Agents writing tests that lock in existing bugs, over-mocking real logic, or testing only the happy path.
+- Watch for agents writing tests that lock in existing bugs, over-mocking real logic, or testing only the happy path.
 - Use **mutation testing** to verify that your test suite actually catches logic regressions, and pair branch coverage with **maintainability gates** (complexity, file/function size, duplication)—never optimize for a single coverage number.
 
 ### 4. Team & Organization Governance (Chapters 14–15)
 
-- **Team alignment (Ch 14):** Aligning humans ≠ aligning their Agents' contexts. Translate implicit individual judgment into shared Git-versioned contracts (`AGENTS.md`, shared Skills, regression sets). Keep platform foundations centralized, but embed AI workflows inside business teams.
-- **Asset metabolism (Ch 15):** Code fails loud; Skills and specs suffer **silent rot** from causal obsolescence. Governance means **retiring stale assets cleanly** (invocation telemetry, code-change staleness alerts, Owner + TTL).
-- **Paired metrics & accountability (Ch 15):** Pair every speed metric with a quality/rework counter-metric to resist Goodhart's Law; move accountability from blaming individuals to hardening the deterministic backstop.
+- **Team alignment (Ch 14):** Aligning humans ≠ aligning their agents' contexts. Translate implicit individual judgment into shared Git-versioned contracts (`AGENTS.md`, shared skills, regression sets). Keep platform foundations centralized, but embed AI workflows inside product teams.
+- **Asset hygiene (Ch 15):** Code fails loud; skills and specs suffer **silent rot** from causal obsolescence. Governance means **retiring stale assets cleanly** (invocation telemetry, code-change staleness alerts, Owner + TTL).
+- **Paired metrics & accountability (Ch 15):** Pair every speed metric with a quality/rework counter-metric to resist Goodhart's Law; move accountability from blaming individuals to hardening the deterministic safety net.
 
 ## References
 
